@@ -11,8 +11,8 @@ project:
     weird. Thus infinitely many distinct primitive weird numbers have
     this factorization, proving Melfi’s first conjecture and the infinitude
     asked for in Erdős 470(ii).
-  authors: ["damred"]
-  responsible_maintainers: ["damred"]
+  authors: ["Damian Reda"]
+  responsible_maintainers: ["Damian Reda"]
   license: "Apache-2.0"
 
 classification:
@@ -21,7 +21,7 @@ classification:
 
 sources:
   - title: "Infinitely many primitive weird numbers"
-    authors: ["damred"]
+    authors: ["Damian Reda"]
     type: "formalization"
     id: "https://github.com/damred/erdos-470-ii/tree/1412fa1acc0e29f56ecf7f69246d05976f561bd3"
     relationship: "adapts"
@@ -55,7 +55,7 @@ sources:
     location: "Erdos470.PrimitiveWeird and erdos_470.parts.ii"
     note: "Source of the formal predicate and the infinitude question. The predicate is expanded in the compared statements."
     license: "Apache-2.0"
-  - title: "Are there infinitely many primitive weird numbers?"
+  - title: "Infinitely many primitive weird numbers"
     authors: ["grp06"]
     type: "manuscript and Lean reduction"
     id: "https://github.com/grp06/erdos-470/tree/186acdfd54c868f4c3cbc95bb17a0c064a7e538f"
@@ -117,7 +117,7 @@ automation:
         The maintainer directed the work toward a Lean proof of part (ii),
         challenged intermediate claims and requested the stronger quantifier.
   notes: >-
-    damred selected the problem, directed the research, identified relevant
+    Damian Reda selected the problem, directed the research, identified relevant
     developments and oversaw the project. The proof was AI-generated under
     human direction. Model version and cost records are incomplete.
 

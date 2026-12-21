@@ -45,6 +45,24 @@ lake build Erdos470Answer
 
 The Challenge contains three intentional placeholders. The Answer proves all three theorems using only `propext`, `Classical.choice` and `Quot.sound`. Independent replay covered the reduction to Dirichlet nonvanishing. See the [verification guide](VERIFICATION.md) for the scope of the checks and the [formalization metadata](formalization.yaml) for provenance.
 
+## Citation
+
+If you use this result or its formalization, please cite the following work.
+
+Damian Reda (2026). *Primitive weird numbers for every sufficiently large exponent*. Lean 4 formalization.
+
+```bibtex
+@software{reda2026primitive,
+  author = {Reda, Damian},
+  title  = {Primitive weird numbers for every sufficiently large exponent},
+  year   = {2026},
+  url    = {https://github.com/damred/erdos-470-ii/tree/palomar},
+  note   = {Lean 4 formalization}
+}
+```
+
+See [CITATION.cff](CITATION.cff) for citation metadata and [REFERENCES.bib](REFERENCES.bib) for the bibliography. For a fixed version of the Lean sources, see the [Lean 4.37.0 proof snapshot](https://github.com/damred/erdos-470-ii/tree/046127275d50694f4df2c769db341fce6dc69823).
+
 ## Authorship and license
 
-[@damred](https://github.com/damred) directed the work. The proof was **AI-generated under human direction**. See [CREDITS.md](CREDITS.md) for the roles of the maintainer, ChatGPT and Codex and [MELFI.md](MELFI.md) for the comparison with the earlier grp06 proposal. The project is distributed under [Apache-2.0](LICENSE). See [NOTICE.txt](NOTICE.txt) and the [bridge notice](ErdosGRH/NOTICE).
+**Damian Reda** ([@damred](https://github.com/damred)) directed the work. The proof was **AI-generated under human direction**. See [CREDITS.md](CREDITS.md) for the roles of the maintainer, ChatGPT and Codex and [MELFI.md](MELFI.md) for the comparison with the earlier grp06 proposal. The project is distributed under [Apache-2.0](LICENSE). See [NOTICE.txt](NOTICE.txt) and the [bridge notice](ErdosGRH/NOTICE).

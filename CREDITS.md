@@ -2,7 +2,7 @@
 
 ## Authorship and AI disclosure
 
-[@damred](https://github.com/damred) initiated the project, selected the problem, directed the research, identified relevant developments, challenged intermediate results and oversaw the project through completion.
+**Damian Reda** ([@damred](https://github.com/damred)) initiated the project, selected the problem, directed the research, identified relevant developments, challenged intermediate results and oversaw the project through completion.
 
 The proof was AI-generated under human direction. OpenAI’s ChatGPT and Codex carried out much of the mathematical research, developed the argument, wrote and debugged the Lean formalization, and ran the verification checks. This work included extending the construction to every sufficiently large exponent.
 
@@ -26,4 +26,4 @@ Codex adapted the [original proof](https://github.com/damred/erdos-470-ii/tree/1
 
 The 24 files under `Chowla/PrimeTwist` and `ErdosGRH/Bridge` are unchanged copies from [ordinary-chowla](https://github.com/Vlado-V/ordinary-chowla/tree/eb022d3b81880c295389e55757edebb56e03eb8d). [SOURCE-BLOBS.tsv](SOURCE-BLOBS.tsv) records their original Git identifiers. The [Chowla license](Chowla/LICENSE), [bridge license](ErdosGRH/LICENSE), [upstream GRH license](ErdosGRH/LICENSE-grh-lean), [bridge notice](ErdosGRH/NOTICE) and [citation](ErdosGRH/CITATION.cff) accompany them.
 
-Additional attribution appears in the source headers and [NOTICE.txt](NOTICE.txt).
+[REFERENCES.bib](REFERENCES.bib) collects the mathematical and software references. Additional attribution appears in the source headers and [NOTICE.txt](NOTICE.txt).

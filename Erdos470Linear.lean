@@ -1,13 +1,16 @@
 /-
 Erdős 470(ii). The linear estimate by shifts of moving divisor counts.
-Lean v4.35.0. SPDX-License-Identifier: Apache-2.0
+SPDX-License-Identifier: Apache-2.0
 
 Linear.distribution proves cancellation after subtracting the mean for
 each divisor d ≤ h * 2^(n^10/32). Linear.typeI restores the mean using
 the same Gowers energy hypothesis as the bilinear estimate.
-The energy estimate itself remains an explicit premise.
 -/
-import Erdos470Bilinear
+module
+
+public import Erdos470Bilinear
+
+@[expose] public section
 
 /-! ## Moving counts and their second smoothing -/
 
@@ -176,7 +179,6 @@ theorem cov_good (v N h : ℕ) {Y Q R d f : ℕ} (dp : 0<d) (fp : 0<f)
   exact le_of_mul_le_mul_left z (by positivity)
 
 end Local470.Linear
-#print axioms Local470.Linear.cov_good
 
 /-! ## Exceptional slopes with the smaller divisor in the numerator -/
 
@@ -240,7 +242,6 @@ theorem bad_count {Y Q R f : ℕ} (fp : 0<f) (fy : f≤Y)
   exact (mul_le_mul_of_nonneg_right large (by positivity : 0≤6*((Y:ℝ)/R))).trans_eq (by ring)
 
 end Local470.Linear
-#print axioms Local470.Linear.bad_count
 
 /-! ## The mean square over an arbitrary interval -/
 
@@ -332,7 +333,6 @@ theorem variance (v N h : ℕ) {Y Q R : ℕ} (rp : 0<R) (ry : R≤Y) (qp : 0<Q)
     (mul_le_one₀ (ha _ hf) (abs_nonneg _) (ha _ hd))
 
 end Local470.Linear
-#print axioms Local470.Linear.variance
 
 /-! ## Choice of the approximation parameters -/
 
@@ -373,7 +373,6 @@ theorem dual {N h Z : ℕ} (v : ℕ) (p : 0<Z) (hp : 0<h)
   nlinarith only [sq_nonneg ((N:ℝ)*S),sq_nonneg S,sq_nonneg (N:ℝ)]
 
 end Local470.Linear
-#print axioms Local470.Linear.dual
 
 /-! ## Exact transposition of the smoothing operator -/
 
@@ -462,7 +461,6 @@ lemma evaluate {X D h : ℕ} (away : D+h≤X) (hp : 0<h) (d : ℕ) :
   ring
 
 end Local470.Linear
-#print axioms Local470.Linear.evaluate
 
 /-! ## A bound for the sum of absolute deviations -/
 
@@ -535,7 +533,6 @@ lemma total_eq {n : ℕ} (a : 5≤n) :
   exact h ((show j=i from Int.ofNat_injective ej) ▸ hj)
 
 end Local470.Linear
-#print axioms Local470.Linear.deviations
 
 /-! ## Type I estimate on the dyadic sequence -/
 
@@ -625,5 +622,3 @@ theorem typeI {n : ℕ} {P Q : ℝ} (a : 5≤n) (p : 0<P) (q : 0<Q)
   exact (add_le_add h (mul_le_mul m l (by positivity) (by positivity))).trans_eq (by ring)
 
 end Local470.Linear
-#print axioms Local470.Linear.distribution
-#print axioms Local470.Linear.typeI

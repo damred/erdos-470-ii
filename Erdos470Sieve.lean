@@ -1,13 +1,18 @@
 /-
 Erdős 470(ii). A stopped sieve for the weighted prime sum.
-Lean v4.35.0. SPDX-License-Identifier: Apache-2.0
+SPDX-License-Identifier: Apache-2.0
 
 Sift.prime_upper combines Type I and Type II estimates by an exact
 least-prime-factor decomposition. The only remaining counting error is
 the set thin, where the least prime factor is between two cutoffs.
-The third Gowers energy bound is still a hypothesis.
+This version assumes a third Gowers energy bound.
 -/
-import Erdos470Linear
+module
+
+public import Erdos470Linear
+public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+
+@[expose] public section
 
 /-! ## Smallest-prime cancellation -/
 
@@ -103,7 +108,6 @@ lemma cancellation {y m Y : ℕ} (hm : 1<m) (small : m.minFac≤y) :
   split_ifs <;> simp
 
 end Local470.Sift
-#print axioms Local470.Sift.cancellation
 
 /-! ## The exact stopping rule -/
 
@@ -213,7 +217,6 @@ theorem stopped {y Y m : ℕ} (yp : 1≤y) (cut : 1<Y) (big : Y*y<m) :
   all_goals rfl
 
 end Local470.Sift
-#print axioms Local470.Sift.stopped
 
 /-! ## Comparison of two independent labels -/
 
@@ -326,7 +329,6 @@ theorem comparison (h : Bound I J F C) (ha : ∀ i, |a i|≤1) (hb : ∀ j, |b j
   simp [Nat.div_eq_of_lt (hu i hi),Nat.div_eq_of_lt (hv j hj)]
 
 end Local470.Cut
-#print axioms Local470.Cut.comparison
 
 /-! ## Bilinear bounds on individual dyadic intervals -/
 
@@ -411,7 +413,6 @@ lemma rows_dyadic {n Y : ℕ} {C : ℝ} (blocks : Blocks n Y C) (cp : 0≤C)
   split_ifs <;> simp [mul_sum,mul_assoc]
 
 end Local470.Cut
-#print axioms Local470.Cut.blocks_of_energy
 
 /-! ## Summation over the smaller factor -/
 
@@ -518,7 +519,6 @@ theorem whole {n Y r : ℕ} {C : ℝ} (age : 5≤n) (blocks : Blocks n Y C)
   exact (abs_add_le _ _).trans (add_le_add hA hH)
 
 end Local470.Cut
-#print axioms Local470.Cut.whole
 
 /-! ## Separating the linear part from the stopping boundary -/
 
@@ -632,7 +632,6 @@ lemma split_sum {n y Y : ℕ} (a : 5≤n) (yp : 1≤y) (cut : 1<Y)
   simp [b,ite_mul]
 
 end Local470.Sift
-#print axioms Local470.Sift.split_sum
 
 /-! ## Estimating the sifted sum -/
 
@@ -690,7 +689,6 @@ theorem sift_bound {n y Y : ℕ} {C P Q : ℝ} (age : 5≤n) (blocks : Blocks n 
     (add_le_add (bulk_bound age p q budget input yl) (boundary_bound age blocks cp cut room))
 
 end Local470.Sift
-#print axioms Local470.Sift.sift_bound
 
 /-! ## Removing composites by their least prime factor -/
 
@@ -762,7 +760,6 @@ lemma large_bound {n Y : ℕ} {C : ℝ} (age : 5≤n) (blocks : Blocks n Y C)
     sub sub indicator (fun _ => 1) ok (by simp)
 
 end Local470.Sift
-#print axioms Local470.Sift.large_bound
 
 /-! ## The one-sided cost of the missing range -/
 
@@ -834,7 +831,6 @@ theorem unweighted_bound {n y Y : ℕ} {C P Q : ℝ} (age : 5≤n) (blocks : Blo
   linarith only [hi,lo,remove_composites age yy lower]
 
 end Local470.Sift
-#print axioms Local470.Sift.unweighted_bound
 
 /-! ## Endpoints and the logarithmic weight -/
 
@@ -935,7 +931,6 @@ lemma restore {n : ℕ} (age : 5≤n) :
   linarith only [diff,mul_le_mul_of_nonneg_left (trim age) nn]
 
 end Local470.Sift
-#print axioms Local470.Sift.restore
 
 /-! ## An upper bound in terms of the energy and the missing range -/
 
@@ -963,4 +958,3 @@ theorem prime_upper :
     (Real.log_nonneg xp)) le_rfl)
 
 end Local470.Sift
-#print axioms Local470.Sift.prime_upper

@@ -6,7 +6,7 @@
 
 The proof was AI-generated under human direction. OpenAI’s ChatGPT and Codex carried out much of the mathematical research, developed the argument, wrote and debugged the Lean formalization, and ran the verification checks. This work included extending the construction to every sufficiently large exponent.
 
-The complete local proof is available in this repository. Independent mathematical review and formal verification are welcome.
+Codex adapted the [original proof](https://github.com/damred/erdos-470-ii/tree/1412fa1acc0e29f56ecf7f69246d05976f561bd3) to Lean 4.37.0 and reviewed statement alignment and attribution. This review involved the same AI system used in development. [VERIFICATION.md](VERIFICATION.md) distinguishes successful compilation from independent replay.
 
 ## Mathematical contributions and prior work
 
@@ -17,11 +17,13 @@ The complete local proof is available in this repository. Independent mathematic
 
 ## Formalization dependencies
 
-- **Levent Alpöge and Claude**, together with the maintainers and contributors to [grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact), for the formalized Dirichlet nonvanishing theorem.
+- **Levent Alpöge and Claude** for the underlying proof of Dirichlet GRH, and the contributors to [the community edition](https://github.com/leanprover-community/riemann-hypothesis/tree/e4c51f63647fd340b15d335fee469aa5e59cf9f3) for the module-based development used here. The original Lean 4.35.0 proof used [the compact edition](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact).
 - **Vlado Vojdanovski and contributors** for the formalized twisted prime-sum estimates in [ordinary-chowla](https://github.com/Vlado-V/ordinary-chowla/tree/eb022d3b81880c295389e55757edebb56e03eb8d/Chowla/PrimeTwist).
 - **Rahil Banthia** for [grh-bridge-lean](https://github.com/anotb/grh-bridge-lean), whose analytic lemmas the ordinary-chowla project adapted in [ErdosGRH](https://github.com/Vlado-V/ordinary-chowla/tree/eb022d3b81880c295389e55757edebb56e03eb8d/ErdosGRH).
 - **[Left to Solve](https://lefttosolve.com)** and its contributors, particularly @hyprspacecoyote, @ivillar and @biondadave, for earlier reductions and divisor arguments.
 - **[Google DeepMind Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/470.lean)** for the formal problem statement.
 - The **Lean and Mathlib communities** for the proof assistant and mathematical library.
+
+The 24 files under `Chowla/PrimeTwist` and `ErdosGRH/Bridge` are unchanged copies from [ordinary-chowla](https://github.com/Vlado-V/ordinary-chowla/tree/eb022d3b81880c295389e55757edebb56e03eb8d). [SOURCE-BLOBS.tsv](SOURCE-BLOBS.tsv) records their original Git identifiers. The [Chowla license](Chowla/LICENSE), [bridge license](ErdosGRH/LICENSE), [upstream GRH license](ErdosGRH/LICENSE-grh-lean), [bridge notice](ErdosGRH/NOTICE) and [citation](ErdosGRH/CITATION.cff) accompany them.
 
 Additional attribution appears in the source headers and [NOTICE.txt](NOTICE.txt).

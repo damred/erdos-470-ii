@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Erdos470Challenge",
+  "solution_module": "Erdos470Answer",
+  "theorem_names": [
+    "Erdos470.Palomar.all_exponents",
+    "Erdos470.Palomar.erdos_470_ii",
+    "Erdos470.Palomar.melfi_1"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

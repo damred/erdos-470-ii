@@ -1,15 +1,19 @@
 /-
 Erdős 470(ii). Derive both prime estimates from Dirichlet nonvanishing.
-Lean v4.35.0. SPDX-License-Identifier: Apache-2.0
+SPDX-License-Identifier: Apache-2.0
 
-Statements is the interface of the compact GRH proof by Levent Alpöge
-with Claude. The import of Main that discharges the last hypothesis is
+The module Statements comes from the community edition of the Dirichlet GRH proof
+by Levent Alpöge with Claude. The import of Main that discharges the last hypothesis is
 isolated in Erdos470Solution. The proof here uses no short-interval
 Gowers uniformity hypothesis.
 -/
-import Erdos470Bounds
-import Erdos470Character
-import Statements
+module
+
+public import Erdos470Bounds
+public import Erdos470Character
+public import Statements
+
+@[expose] public section
 
 namespace Local470.Analytic
 open Finset Mode Mellin Real Filter Chowla.PrimeTwist
@@ -62,7 +66,7 @@ theorem estimates (h : _root_.DirichletLNonvanishingRightOfHalf) : Mellin.Estima
   simp [pr,primeLog]
 
 theorem erdos_470_ii (h : _root_.DirichletLNonvanishingRightOfHalf) :
-    Set.Infinite Erdos470.PrimitiveWeird := (estimates h).infinite
+    Set.Infinite {n : ℕ | Erdos470.PrimitiveWeird n} := (estimates h).infinite
 
 theorem family (h : _root_.DirichletLNonvanishingRightOfHalf) :
     ∀ᶠ n : ℕ in atTop, ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ 2 < p ∧ p < q ∧
@@ -70,6 +74,3 @@ theorem family (h : _root_.DirichletLNonvanishingRightOfHalf) :
   (estimates h).family
 
 end Local470.Analytic
-
-#print axioms Local470.Analytic.erdos_470_ii
-#print axioms Local470.Analytic.family

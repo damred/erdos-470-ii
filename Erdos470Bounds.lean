@@ -1,13 +1,17 @@
 /-
 Erdős 470(ii). The two explicit prime estimates suffice.
-Lean v4.35.0. SPDX-License-Identifier: Apache-2.0
+SPDX-License-Identifier: Apache-2.0
 
 The bound for twisted logarithmic weights uses the constants of
 Chowla.PrimeTwist.norm_log_prime_sum, with a factor 2q to pass
 to residue classes and to take the difference of two prefixes.
 The declaration Estimates.infinite is conditional on Estimates.
 -/
-import Erdos470Mellin
+module
+
+public import Erdos470Mellin
+
+@[expose] public section
 
 /-! ## Prime-sum estimates and the ordinary error term -/
 
@@ -242,7 +246,7 @@ theorem estimates_apply (est : Estimates) : ∀ᶠ n in atTop, PrefixBounds n :=
   rw [sum_Ico_eq_sum_range,Nat.add_sub_cancel_left] at bound
   exact bound.trans (u.allowance qp qu lo up)
 
-theorem Estimates.infinite (est : Estimates) : Set.Infinite Erdos470.PrimitiveWeird :=
+theorem Estimates.infinite (est : Estimates) : Set.Infinite {n : ℕ | Erdos470.PrimitiveWeird n} :=
   erdos_470_ii (estimates_apply est).frequently
 
 theorem Estimates.family (est : Estimates) :
@@ -251,6 +255,3 @@ theorem Estimates.family (est : Estimates) :
   Mellin.family (estimates_apply est)
 
 end Local470.Mellin
-#print axioms Local470.Mellin.estimates_apply
-#print axioms Local470.Mellin.Estimates.infinite
-#print axioms Local470.Mellin.Estimates.family

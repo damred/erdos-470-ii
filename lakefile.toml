@@ -1,0 +1,51 @@
+name = "Erdos470Palomar"
+version = "0.1.0"
+defaultTargets = ["Erdos470Challenge", "Erdos470Answer"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "b19a33db3379b26e9dd8e640ee93c4f0548fca0a"
+
+[[require]]
+name = "GRH"
+git = "https://github.com/leanprover-community/riemann-hypothesis"
+rev = "e4c51f63647fd340b15d335fee469aa5e59cf9f3"
+
+[[lean_lib]]
+name = "ErdosGRH"
+globs = ["ErdosGRH.Bridge.+"]
+
+[[lean_lib]]
+name = "Chowla"
+globs = ["Chowla.PrimeTwist.+"]
+
+[[lean_lib]]
+name = "Erdos470"
+roots = [
+  "Erdos470Arcs",
+  "Erdos470Bilinear",
+  "Erdos470Bounds",
+  "Erdos470Character",
+  "Erdos470Energy",
+  "Erdos470GRH",
+  "Erdos470Linear",
+  "Erdos470Local",
+  "Erdos470Melfi",
+  "Erdos470Mellin",
+  "Erdos470Modes",
+  "Erdos470Quadratic",
+  "Erdos470Quadrature",
+  "Erdos470Rough",
+  "Erdos470Shifts",
+  "Erdos470Sieve",
+  "Erdos470Smooth",
+  "Erdos470Solution",
+  "Erdos470Transfer",
+]
+
+[[lean_lib]]
+name = "Erdos470Challenge"
+
+[[lean_lib]]
+name = "Erdos470Answer"

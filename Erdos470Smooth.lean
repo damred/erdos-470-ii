@@ -1,14 +1,18 @@
 /-
 Erdős 470(ii). Averaging for the smoothed prime weights.
-Lean v4.35.0. SPDX-License-Identifier: Apache-2.0
+SPDX-License-Identifier: Apache-2.0
 
 Smooth.sum_rectangles gives a uniform, exponentially decreasing relative
-error in passing from (4) to the integral sums in (5) for the dyadic
+error in passing from the weighted rectangle sum to integrals for the dyadic
 sequence of Erdos470Local. Smooth.weighted_identity relates these weights
 to the original sum of squares. Smooth.infinite_of_weighted is conditional
 on a bound for the signed weighted prime sum.
 -/
-import Erdos470Quadrature
+module
+
+public import Erdos470Quadrature
+
+@[expose] public section
 
 /-! ## Linear interpolation on the integer lattice -/
 
@@ -216,8 +220,6 @@ lemma centered_bound {X D k : ℕ} (a : X+D ≤ 2^k) (i : ℕ) :
   positivity
 
 end Local470.Smooth
-#print axioms Local470.Smooth.window
-#print axioms Local470.Smooth.adjoint_normalized
 
 /-! ## Averaging at the dyadic scales -/
 
@@ -310,8 +312,6 @@ lemma relative_decay : ∀ᶠ n in atTop, 72*relativeError n ≤ 1/(11/10:ℝ)^n
   linarith only [sm]
 
 end Local470.Smooth
-#print axioms Local470.Smooth.prime_rectangles
-#print axioms Local470.Smooth.relative_decay
 
 /-! ## Summing over shift pairs -/
 
@@ -352,7 +352,7 @@ noncomputable def products (n : ℕ) (v : ℝ) (N : ℕ) (t : ℤ × ℤ) :=
 noncomputable def integrals (n : ℕ) (v : ℝ) (N : ℕ) (t : ℤ × ℤ) :=
   ∑ j ∈ range N, target (X n) (D n) (moving (weight n) (X n) t.1 t.2) (v+j)
 
-/-- The total quadrature error from (4) to the integral side of (5).
+/-- The total quadrature error from the weighted rectangle sum to the integral approximation.
 K = D/h. The error is at most D K (10/11)^n, uniformly in the choice
 of shift pairs, interval endpoints, and real weights bounded by one. -/
 theorem sum_rectangles :
@@ -385,7 +385,6 @@ theorem sum_rectangles :
   exact mul_le_mul_of_nonneg_left sm (by positivity)
 
 end Local470.Smooth
-#print axioms Local470.Smooth.sum_rectangles
 
 /-! ## The remaining signed prime sum criterion -/
 
@@ -396,7 +395,7 @@ theorem infinite_of_frequent_small
     (often : ∃ᶠ n in atTop,
       (2 : ℝ)^38 * corr (X n) (D n) (side n) <
         6128 * (D n : ℝ) * (side n : ℝ)^2) :
-    Set.Infinite Erdos470.PrimitiveWeird := by
+    Set.Infinite {n : ℕ | Erdos470.PrimitiveWeird n} := by
   apply Wide470.infinite
   rw [frequently_atTop]
   intro b
@@ -413,7 +412,6 @@ theorem infinite_of_frequent_small
   nlinarith only [small, lower]
 
 end Local470
-#print axioms Local470.infinite_of_frequent_small
 
 namespace Local470.Smooth
 open Filter Finset
@@ -431,10 +429,10 @@ theorem weighted_identity (n : ℕ) :
   simp only [centered,if_pos hi,weight,sub_mul,ite_mul,zero_mul,one_mul]
 
 /-- It suffices to control the signed weighted prime sum along a cofinal
-subsequence, with a fixed constant. This is still a hypothesis. -/
+subsequence, with a fixed constant. -/
 theorem infinite_of_weighted
     (often : ∃ᶠ n in atTop, (2:ℝ)^38 * (primeSum n - meanSum n) < 6128*(D n:ℝ)) :
-    Set.Infinite Erdos470.PrimitiveWeird := by
+    Set.Infinite {n : ℕ | Erdos470.PrimitiveWeird n} := by
   apply infinite_of_frequent_small
   apply often.mono
   intro n h
@@ -442,5 +440,3 @@ theorem infinite_of_weighted
   rwa [weighted_identity,← mul_div_assoc,div_lt_iff₀ p] at h
 
 end Local470.Smooth
-#print axioms Local470.Smooth.weighted_identity
-#print axioms Local470.Smooth.infinite_of_weighted

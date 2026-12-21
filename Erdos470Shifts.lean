@@ -1,14 +1,17 @@
 /-
 Erdős 470(ii). Shift concentration and the rectangle estimate.
-Lean and Mathlib v4.33.1. SPDX-License-Identifier: Apache-2.0
+SPDX-License-Identifier: Apache-2.0
 
-Smooth.rectangle_bound reduces (4) to a sum-of-squares bound for signed
+Smooth.rectangle_bound reduces the weighted rectangle sum to a sum-of-squares bound for signed
 four-point correlations of the interpolated prime weights (Smooth.Uniform).
 The parameter P in the theorem is the cutoff for the divisor count.
-The Gowers uniformity input and the final bound for the weighted prime
-sum remain to be proved.
+Erdos470Quadratic gives an alternative argument using quadratic sums.
 -/
-import Erdos470Smooth
+module
+
+public import Erdos470Smooth
+
+@[expose] public section
 
 /-! ## Multiplicity of overlapping squares -/
 
@@ -81,7 +84,6 @@ lemma total (X ρ : ℕ) (T : Finset Triple) :
     double_count X ρ T (fun _ => 1)
 
 end Local470.Triple
-#print axioms Local470.Triple.fiber_bound
 
 /-! ## From a continuous integral to an integer correlation -/
 
@@ -172,7 +174,6 @@ theorem mesh {s t a b ρ : ℝ} (dp : 1≤D) (away : 2*D<X)
 
 end Window
 end Local470.Block
-#print axioms Local470.Block.Window.mesh
 
 /-! ## Counting the use of each correlation -/
 
@@ -252,7 +253,6 @@ theorem sum_mass (T : Finset Triple) {X D E R ρ : ℕ} {W : ℝ → ℝ} {S L �
   exact h
 
 end Local470.Triple
-#print axioms Local470.Triple.sum_mass
 
 /-! ## Size of a retained set and the integer cutoffs -/
 
@@ -424,7 +424,6 @@ theorem sum_targets (T : Finset Triple) {X D : ℕ} {W : ℝ → ℝ} {S h M P �
   exact mul_le_of_le_one_left (abs_nonneg _) ((div_le_one vp).mpr vm)
 
 end Local470.Triple
-#print axioms Local470.Triple.sum_targets
 
 /-! ## Representing a quadrant of the shift sum by triples -/
 
@@ -516,7 +515,6 @@ theorem quadrant {n : ℕ} (a : 5≤n) (M P : ℝ) (T : Finset (ℤ × ℤ))
   simp only [tripleAt,tag,orient_id,Nat.cast_add,le_refl]
 
 end Local470.Smooth
-#print axioms Local470.Smooth.quadrant
 
 /-! ## Combining the four quadrants with the averaging estimate -/
 
@@ -574,7 +572,7 @@ lemma all_integrals {n : ℕ} (a : 5≤n) (M P : ℝ) (T : Finset (ℤ × ℤ))
   rw [nsmul_eq_mul]
   norm_num
 
-/-- An explicit bound for (4) on the dyadic sequence. It accounts separately
+/-- An explicit bound for the weighted rectangle sum on the dyadic sequence. It accounts separately
 for discarded pairs, the averaging error, and the retained correlations. -/
 theorem rectangle_reduction :
     ∀ᶠ n in atTop, ∀ (M P : ℝ) (T : Finset (ℤ × ℤ)) (ω : ℤ × ℤ → ℝ)
@@ -625,7 +623,6 @@ theorem rectangle_reduction :
   exact mul_le_of_le_one_left (abs_nonneg _) (wt _ (sub ht))
 
 end Local470.Smooth
-#print axioms Local470.Smooth.rectangle_reduction
 
 /-! ## A first moment bound for the divisor function -/
 
@@ -701,7 +698,6 @@ lemma tau_sum {N k : ℕ} (limit : N≤2^k) :
   exact (Nat.cast_le.mpr size).trans Nat.cast_div_le
 
 end Local470.Smooth
-#print axioms Local470.Smooth.tau_sum
 
 /-! ## Counting small and highly composite shifts -/
 
@@ -789,7 +785,6 @@ lemma penalty_box {A B P : ℝ} {k : ℕ} (p : 1≤P) (pa : P≤A) (pb : P≤B)
   exact (add_le_add (add_le_add first second) third).trans_eq (by ring)
 
 end Local470.Smooth
-#print axioms Local470.Smooth.penalty_box
 
 /-! ## The complete conditional rectangle bound -/
 
@@ -862,7 +857,7 @@ theorem discarded_bound {n : ℕ} (a : 5≤n) {M P : ℝ} (T : Finset (ℤ × �
 noncomputable def rectangleLoss (n : ℕ) (P : ℝ) :=
   (12*loss n*amplitude n^4 + 4*(6+2160*amplitude n^4))/P + 1/(11/10:ℝ)^n
 
-/-- Finite form of (4), for arbitrary subsets of the shift box, assuming
+/-- Finite form of the weighted rectangle sum, for arbitrary subsets of the shift box, assuming
 only the correlation energy estimate in addition to the size hypotheses.
 The divisor loss is polynomial in n. -/
 theorem rectangle_bound :
@@ -886,5 +881,3 @@ theorem rectangle_bound :
   ring
 
 end Local470.Smooth
-#print axioms Local470.Smooth.discarded_bound
-#print axioms Local470.Smooth.rectangle_bound

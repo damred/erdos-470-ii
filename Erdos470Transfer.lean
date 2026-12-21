@@ -1,12 +1,16 @@
 /-
 Erdős 470(ii). Passing an unaveraged energy estimate through the tent.
-Lean v4.35.0. SPDX-License-Identifier: Apache-2.0
+SPDX-License-Identifier: Apache-2.0
 
 Cube.transfer handles convolution, extension by zero, and perturbation
-by a model error with small box averages. Cube.infinite still assumes
+by a model error with small box averages. Cube.infinite assumes
 Cube.RawInput along a cofinal subsequence.
 -/
-import Erdos470Energy
+module
+
+public import Erdos470Energy
+
+@[expose] public section
 
 /-! ## Exchanging the displacement and the shift -/
 
@@ -70,7 +74,6 @@ theorem energy_cross (U T : Finset ℤ) {f g : ℤ → ℝ} (hf : On U f) (hg : 
   nlinarith only [sq_nonneg (cross U f f i-cross U g g i)]
 
 end Local470.Cube
-#print axioms Local470.Cube.exchange
 
 /-! ## Mixed four-point correlations -/
 
@@ -160,7 +163,6 @@ lemma avg_first {α : Type} {V : Finset α} (pos : V.Nonempty)
   exact average_face pos (F:=fun i => face U (F i) g a b) S T (fun i h => all i h S T)
 
 end Local470.Cube
-#print axioms Local470.Cube.mixed
 
 /-! ## Contraction under averaging and translation -/
 
@@ -265,7 +267,6 @@ lemma shift_energy (h : Energy f B) (d : ℤ) : Energy (shift f d) B := by
   exact h S T
 
 end Local470.Cube
-#print axioms Local470.Cube.avg_bound
 
 /-! ## Perturbation and conversion to ThirdEnergy -/
 
@@ -360,7 +361,6 @@ lemma to_prime {n : ℕ} {P : ℝ} (h : Energy (fun i => weight n i) ((D n:ℝ)^
   exact h _ _
 
 end Local470.Cube
-#print axioms Local470.Cube.perturb
 
 /-! ## The exact triangular convolution on the integers -/
 
@@ -445,8 +445,6 @@ theorem smooth_bound {n : ℕ} {f : Seq} {B : ℝ}
   omega
 
 end Local470.Cube
-#print axioms Local470.Cube.weight_eq
-#print axioms Local470.Cube.smooth_bound
 
 /-! ## Interior box errors and the two boundary strips -/
 
@@ -544,7 +542,6 @@ lemma diff_count {n : ℕ} (a : 5≤n) :
   exact_mod_cast (card_le_card sub).trans c
 
 end Local470.Cube
-#print axioms Local470.Cube.smoothed_mass
 
 /-! ## A sufficient estimate on unaveraged weights -/
 
@@ -615,10 +612,8 @@ theorem transfer : ∀ᶠ n in atTop, RawInput n → ThirdEnergy n (Gain.P n) :=
   exact fun S T => (to_energy (add good err) S T).trans (factor_loss big)
 
 theorem infinite (often : ∃ᶠ n in atTop, RawInput n) :
-    Set.Infinite Erdos470.PrimitiveWeird := by
+    Set.Infinite {n : ℕ | Erdos470.PrimitiveWeird n} := by
   apply Gain.infinite
   exact (often.and_eventually transfer).mono (fun _ z => z.2 z.1)
 
 end Local470.Cube
-#print axioms Local470.Cube.transfer
-#print axioms Local470.Cube.infinite

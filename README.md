@@ -1,59 +1,50 @@
-# Infinitely many primitive weird numbers
+# Primitive weird numbers for every sufficiently large exponent
 
-**A Lean 4 proof of Erdős problem #470(ii) and Melfi’s first conjecture.**
+For every sufficiently large integer $k$ there are primes $2<p<q$ for which $2^kpq$ is primitive weird. A number is weird if its proper divisors sum to more than the number but no subset sums to it. A weird number is primitive if none of its proper divisors is weird.
 
-For **every sufficiently large integer $k$**, there are primes $2<p<q$ for which $2^kpq$ is primitive weird. A primitive weird number is a weird number none of whose proper divisors is weird. The definition in [Erdos470Local.lean](Erdos470Local.lean) uses Mathlib's `Nat.Weird`.
+This gives affirmative answers to [Erdős 470(ii)](https://www.erdosproblems.com/470) and [Melfi’s first conjecture](MELFI.md). The Lean 4.37.0 proofs are unconditional.
 
-[Erdos470Solution.lean](Erdos470Solution.lean) proves the following theorem with no hypotheses. Here `∀ᶠ k in atTop` means that one threshold $K$ works for all $k\ge K$. The primes may depend on $k$.
+## Formal statements
 
-```lean
-theorem primitiveWeird_all_exponents :
-    ∀ᶠ k : ℕ in atTop, ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ 2 < p ∧ p < q ∧
-      PrimitiveWeird (2^k*p*q)
-```
+See [the Challenge](Erdos470Challenge.lean) for the full statements. It imports only Mathlib, uses `Nat.Weird` directly and spells out the proper-divisor condition. [The Answer](Erdos470Answer.lean) gives each declaration a proof. The two modules are separate inputs to [Comparator](comparator.json).
 
-The same module proves `Erdos470.erdos_470.parts.ii : Set.Infinite Erdos470.PrimitiveWeird`, the full infinitude question in [Formal Conjectures, problem 470](https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66/FormalConjectures/ErdosProblems/470.lean). The previous family $k=3n^{10}$ follows as a corollary. The result gives no explicit threshold or growing lower bound on the number of pairs per exponent. Part (i) concerns odd weird numbers and remains separate.
+| Declaration in `Erdos470.Palomar` | Mathematical content |
+| --- | --- |
+| `all_exponents` | One threshold $K$ works for every $k\ge K$. The primes may depend on $k$. |
+| `erdos_470_ii` | The set of primitive weird numbers is infinite, as asked in [Erdős 470(ii)](https://www.erdosproblems.com/470). |
+| `melfi_1` | Infinitely many distinct primitive weird numbers have the form $2^kpq$ with $k>0$ and primes $2<p<q$. This gives [Melfi’s first conjecture](MELFI.md). |
 
-## How the proof covers all exponents
+The first result gives a value beyond any bound $B$ by taking $k>B$ above the threshold, since $2^kpq>B$. The exponent is exact because both primes are odd. The result gives no explicit threshold or growing lower bound on the number of pairs per exponent. Part (i) concerns odd weird numbers and remains separate.
 
-1. At scale $n$, consider the interval $[3n^{10},6n^{10}]$. If any exponent in the interval fails, [`Local470.k`](Erdos470Local.lean#L998-L1067) selects a failing one. Otherwise it selects the left endpoint. This definition uses classical choice. In either case `k_bounds` supplies the two inequalities used by the estimates.
+## Relation to the original questions
+
+[Benkoski and Erdős, pp. 621–622](https://www.renyi.hu/~p_erdos/1974-24.pdf#page=5) ask about primitive abundant numbers that are weird. For a weird number, the absence of a weird proper divisor is equivalent to every proper divisor being deficient. Indeed, a perfect or pseudoperfect proper divisor would give a subset summing to the number after scaling by the quotient. This leaves only weird divisors as possible abundant proper divisors.
+
+[Melfi’s Conjecture 1, p. 512](https://libra.unine.ch/server/api/core/bitstreams/9084975d-4950-470b-aa6e-4f3e564c2f4b/content#page=5) asks for primes $p,q$. Our witnesses also satisfy $k>0$ and $2<p<q$. We use Melfi’s divisor construction without assuming his prime-gap bound. The [comparison with grp06](MELFI.md) explains the shared grid idea and the different analytic argument. We make no priority claim.
+
+## Argument
+
+The divisor construction pairs short intervals so that a prime in each gives a primitive weird number. For the resulting integer $N$, the excess $\sigma(N)-2N$ lies in a gap between attainable sums of proper divisors. A subset summing to $N$ would leave a complement summing to exactly that excess. If every pair fails to supply primes, many windows are empty. Each empty window makes a fixed contribution to the sum of squared deviations from the expected prime weight. An upper bound for that sum then rules out failure. To pass from selected exponents to a full tail, the proof uses the following three steps.
+
+1. At scale $n$, consider the interval $[3n^{10},6n^{10}]$. If any exponent in the interval fails, [`Local470.k`](Erdos470Local.lean) selects a failing one. Otherwise it selects the left endpoint. This definition uses classical choice. In either case `k_bounds` supplies the two inequalities used by the estimates.
 2. Write the selected exponent as $k=3t+r$ with $0\le r\le2$. The new parameters are $X=2^{k+2}$, $h=2^{t+n}$ and $D=X/h$. In [the sieve](Erdos470Energy.lean) the cutoffs $y=2^{t-4n}$ and $Y=2^{t+2n}$ give $YyY=2^{3t}\le 2^k$ for large $n$. The full $k$ is retained in $X$ and $D$. This lets the variance argument handle the two extra residue classes.
-3. [The mean-square estimate](Erdos470Quadratic.lean#L677-L703) and `Local470.witness` rule out failure at the selected exponent for all large $n$. By the definition of the selection, that rules out every failure in each such interval. Since $3(n+1)^{10}\le 6n^{10}$ for $n\ge20$, the intervals cover a tail of the natural numbers. `Local470.all_of_selected` formalizes this last step.
+3. [The mean-square estimate](Erdos470Quadratic.lean) and `Local470.witness` rule out failure at the selected exponent for all large $n$. By the definition of the selection, that rules out every failure in each such interval. Since $3(n+1)^{10}\le 6n^{10}$ for $n\ge20$, the intervals cover a tail of the natural numbers. `Local470.all_of_selected` formalizes this last step.
 
-## Melfi’s Conjecture 1
+The [character estimates](Erdos470Character.lean) use the [twisted prime-sum theorem](Chowla/PrimeTwist/PrimeSum.lean). [The analytic bridge](Erdos470GRH.lean) connects them to the variance argument. [Erdos470Solution.lean](Erdos470Solution.lean) supplies the nonvanishing input from the [community GRH project](https://github.com/leanprover-community/riemann-hypothesis/blob/e4c51f63647fd340b15d335fee469aa5e59cf9f3/src/Main.lean). No compared theorem takes GRH or a prime-pair hypothesis as an argument.
 
-[Erdos470Melfi.lean](Erdos470Melfi.lean) proves `Erdos470.melfi_conjecture_1`. Infinitely many distinct primitive weird numbers have the form $2^kpq$ with $k>0$ and primes $2<p<q$. The family above gives a value beyond any proposed bound. See [the original conjecture and a comparison with the grp06 proposal](MELFI.md) for the exact scope, analytical inputs and attribution.
+The two infinitude proofs take different routes. [The proof of part (ii)](Erdos470Bounds.lean) uses the estimates at arbitrarily large scales. [The proof of Melfi’s conjecture](Erdos470Melfi.lean) uses the stronger all-exponents theorem and chooses $k$ above any proposed bound.
 
-## What Lean checked
+## Build and verification
 
-Lean 4.35.0 accepted the all-exponents theorem, its subsequence corollary, the infinitude theorem and the Melfi corollary with only `propext`, `Classical.choice` and `Quot.sound`. See [the recorded output](verification-grh.txt) for the scope of kernel replay.
+With Elan installed, run the following commands at the repository root.
 
-1. [Erdos470Character.lean](Erdos470Character.lean) derives ordinary and periodically weighted prime estimates from Dirichlet nonvanishing, using the [twisted prime-sum theorem and the ErdosGRH bridge](https://github.com/Vlado-V/ordinary-chowla/tree/eb022d3b81880c295389e55757edebb56e03eb8d).
-2. [Erdos470GRH.lean](Erdos470GRH.lean) identifies those estimates with the bounds needed by [Erdos470Bounds.lean](Erdos470Bounds.lean). [Mellin](Erdos470Mellin.lean), [Quadratic](Erdos470Quadratic.lean), [Arcs](Erdos470Arcs.lean) and [Modes](Erdos470Modes.lean) connect them to the sieve, local variance and divisor arguments.
-3. [Erdos470Solution.lean](Erdos470Solution.lean) supplies `LFunction_ne_zero_of_half_lt_re` from [the compact GRH proof](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact) by Levent Alpöge with Claude.
-
-## Reproduction from source
-
-This repository contains the complete 19-module local proof development and references the external proof libraries at exact public Git revisions. No private binary cache is required or included.
-
-**Use a persistent build directory.** The original dependency build took approximately ten hours and required substantial disk space and memory. The script runs only when explicitly invoked.
-
-On Linux x86-64, install Bash, Git and elan. The build needs network access to the pinned public dependencies and the Mathlib cache. From the repository root, run
-
-```bash
-CHECK470_WORK="$HOME/erdos470-verification" ./check-grh.sh --from-source
+```sh
+lake build Erdos470Challenge
+lake build Erdos470Answer
 ```
 
-Keep using the same directory to reuse compiled dependencies. For a clean audit, choose a previously unused directory. If you omit `CHECK470_WORK`, the script deletes its temporary build directory on exit, even if a later check fails.
+The Challenge contains three intentional placeholders. The Answer proves all three theorems using only `propext`, `Classical.choice` and `Quot.sound`. Independent replay covered the reduction to Dirichlet nonvanishing. See the [verification guide](VERIFICATION.md) for the scope of the checks and the [formalization metadata](formalization.yaml) for provenance.
 
-The script pins the toolchain and dependency revisions, builds the compact GRH proof and the required prime-sum modules, compiles the local modules, checks the axiom lists and expanded statements, and invokes `leanchecker` on each local proof module. The `--bridge` option stops at the conditional implication from Dirichlet nonvanishing.
+## Authorship and license
 
-See the [verification record](VERIFICATION.md) for the completed checks and the status of the standalone build.
-
-## Attribution and scope
-
-[@damred](https://github.com/damred) initiated and maintains this project. The proof was **AI-generated under human direction**. See [CREDITS.md](CREDITS.md) for the roles of the maintainer, ChatGPT and Codex, the mathematical sources and the formalization dependencies. [MELFI.md](MELFI.md) compares this work with the earlier grp06 proposal.
-
-The Lean source is distributed under Apache-2.0. See [NOTICE.txt](NOTICE.txt) for inherited notices. External dependencies are obtained from their own repositories under their respective terms.
-
-The result concerns part (ii) only. It does not settle the odd weird number question or establish the proposed quantitative count of prime pairs.
+[@damred](https://github.com/damred) directed the work. The proof was **AI-generated under human direction**. See [CREDITS.md](CREDITS.md) for the roles of the maintainer, ChatGPT and Codex and [MELFI.md](MELFI.md) for the comparison with the earlier grp06 proposal. The project is distributed under [Apache-2.0](LICENSE). See [NOTICE.txt](NOTICE.txt) and the [bridge notice](ErdosGRH/NOTICE).

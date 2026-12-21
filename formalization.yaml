@@ -1,0 +1,167 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Primitive weird numbers for every sufficiently large exponent"
+  description: >-
+    A positive integer is weird if its proper divisors sum to more than
+    the integer but no subset sums to it. It is primitive weird if none
+    of its proper divisors is weird. For every sufficiently large natural
+    number k there are primes 2 < p < q for which 2^k p q is primitive
+    weird. Thus infinitely many distinct primitive weird numbers have
+    this factorization, proving Melfi’s first conjecture and the infinitude
+    asked for in Erdős 470(ii).
+  authors: ["damred"]
+  responsible_maintainers: ["damred"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A25", "11N05"]
+
+sources:
+  - title: "Infinitely many primitive weird numbers"
+    authors: ["damred"]
+    type: "formalization"
+    id: "https://github.com/damred/erdos-470-ii/tree/1412fa1acc0e29f56ecf7f69246d05976f561bd3"
+    relationship: "adapts"
+    location: "Erdos470Solution.lean and Erdos470Melfi.lean"
+    note: >-
+      The Lean 4.35.0 development supplies the proof. This port uses Lean 4.37.0,
+      the module system and the community edition of the Dirichlet GRH proof.
+      The Challenge expands the definition of primitive weird and the threshold.
+    license: "Apache-2.0"
+  - title: "On Weird and Pseudoperfect Numbers"
+    authors: ["S. J. Benkoski", "Paul Erdős"]
+    type: "article"
+    id: "https://www.renyi.hu/~p_erdos/1974-24.pdf"
+    location: "Mathematics of Computation 28 (1974), 617–623, pp. 621–622. Question on primitive abundant weird numbers."
+    relationship: "background"
+    note: "The infinitude question is Erdős 470(ii). The equivalent proper-divisor formulations are discussed in MELFI.md."
+  - title: "On the conditional infiniteness of primitive weird numbers"
+    authors: ["Giuseppe Melfi"]
+    type: "article"
+    id: "https://doi.org/10.1016/j.jnt.2014.07.024"
+    location: "Journal of Number Theory 147 (2015), 508–514. Theorem 1 and §4, Conjecture 1."
+    relationship: "adapts"
+    note: >-
+      The divisor argument adapts Melfi’s construction. We prove Conjecture 1
+      with a positive exponent and distinct odd primes, without the
+      prime-gap hypothesis used for his conditional result.
+  - title: "Erdős Problem 470"
+    type: "formalization"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/470.lean"
+    relationship: "adapts"
+    location: "Erdos470.PrimitiveWeird and erdos_470.parts.ii"
+    note: "Source of the formal predicate and the infinitude question. The predicate is expanded in the compared statements."
+    license: "Apache-2.0"
+  - title: "Are there infinitely many primitive weird numbers?"
+    authors: ["grp06"]
+    type: "manuscript and Lean reduction"
+    id: "https://github.com/grp06/erdos-470/tree/186acdfd54c868f4c3cbc95bb17a0c064a7e538f"
+    location: "primitive/primitive.tex, especially §§7–8, and primitive/Geometry.lean"
+    relationship: "background"
+    note: >-
+      The product grid and quadratic phases informed Erdos470Modes.lean.
+      Our proof uses a different analytic argument. We do not obtain the
+      proposed pair count or the general almost-perfect base statement.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/470.lean"
+    relationship: "adapts"
+    note: "The Challenge expands PrimitiveWeird from part (ii) and states the infinitude directly."
+  - id: "https://github.com/grp06/erdos-470/blob/186acdfd54c868f4c3cbc95bb17a0c064a7e538f/primitive/Geometry.lean"
+    relationship: "other"
+    note: >-
+      Comparison with a conditional reduction. WeirdGeometry.erdos_470_ii
+      takes PrimePairHypothesis. We do not import this Lean code.
+  - id: "https://github.com/damred/erdos-470-ii/tree/1412fa1acc0e29f56ecf7f69246d05976f561bd3"
+    relationship: "adapts"
+    note: "The source of the 19 local proof modules and the earlier verification record."
+  - id: "https://github.com/leanprover-community/riemann-hypothesis/tree/e4c51f63647fd340b15d335fee469aa5e59cf9f3"
+    relationship: "builds-on"
+    note: "The proved Dirichlet nonvanishing theorem in src/Main.lean discharges the analytic premise."
+  - id: "https://github.com/Vlado-V/ordinary-chowla/tree/eb022d3b81880c295389e55757edebb56e03eb8d"
+    relationship: "builds-on"
+    note: "The pinned sources supply the twisted prime-sum theorem and the adaptation of Rahil Banthia’s bridge."
+  - id: "https://github.com/anotb/grh-bridge-lean"
+    relationship: "builds-on"
+    note: "The ErdosGRH subset in ordinary-chowla derives from this project. See ErdosGRH/NOTICE."
+  - id: "https://github.com/lefttosolve2/open-math-agents"
+    relationship: "adapts"
+    note: "Earlier reductions and divisor arguments are credited by file and contributor in Erdos470Local.lean."
+
+status:
+  scope: >-
+    One threshold works for every larger exponent. The primes may depend on k.
+    The two infinitude results count distinct natural numbers. The proof gives
+    no numerical threshold or asymptotic pair count. The odd weird number
+    question in part (i) and Melfi’s relative-gap conjecture are separate.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI ChatGPT", "OpenAI Codex"]
+      framework: "ChatGPT and Codex"
+      tool_setup: >-
+        AI agents developed the argument, including the passage from a sparse
+        family to every large exponent. They wrote, debugged and checked the
+        Lean 4.35.0 proof. Codex prepared the module port, Lake configuration,
+        metadata, and the Challenge and Solution declarations for Lean 4.37.0.
+        It debugged the port, ran the builds, and checked the statement
+        correspondence and attribution against the cited sources.
+      prompting_notes: >-
+        The maintainer directed the work toward a Lean proof of part (ii),
+        challenged intermediate claims and requested the stronger quantifier.
+  notes: >-
+    damred selected the problem, directed the research, identified relevant
+    developments and oversaw the project. The proof was AI-generated under
+    human direction. Model version and cost records are incomplete.
+
+fidelity:
+  divergences: >-
+    The all-exponents statement is stronger than the two infinitude claims.
+    Melfi’s printed Conjecture 1 asks only that p and q be prime.
+    Our witnesses also satisfy k > 0 and 2 < p < q.
+    The Erdős statement has the same predicate as the pinned Formal Conjectures
+    statement. None of the three conclusions takes GRH or a prime-pair
+    hypothesis as a parameter.
+
+review:
+  status: "agent-reviewed"
+  reviewers: ["OpenAI Codex"]
+  notes: >-
+    Codex also helped develop the proof. Its review covered the three
+    statements, the proof outline, the source attributions and the
+    build evidence. No independent human review is claimed.
+    Lean 4.37.0 compiled the unconditional Answer. All three axiom reports
+    match the list above. The three intentional Challenge holes are
+    excluded from the counts. Independent replay covered the reduction
+    to Dirichlet nonvanishing. See VERIFICATION.md for its scope.
+
+alignment:
+  namespace: "Erdos470.Palomar"
+  statements:
+    - source: "All sufficiently large exponents in the original Lean development"
+      lean: "Erdos470.Palomar.all_exponents"
+      module: "Erdos470Answer"
+      status: "compiled with Lean 4.37.0"
+      note: "One threshold works for every k at or above it. The two primes may depend on k."
+    - source: "Erdős 470(ii)"
+      lean: "Erdos470.Palomar.erdos_470_ii"
+      module: "Erdos470Answer"
+      status: "compiled with Lean 4.37.0"
+      note: "Expands the proper-divisor predicate from Formal Conjectures. The set counts integers."
+    - source: "Melfi 2015, §4, Conjecture 1"
+      lean: "Erdos470.Palomar.melfi_1"
+      module: "Erdos470Answer"
+      status: "compiled with Lean 4.37.0"
+      note: "The set counts integers with k > 0 and distinct odd primes. This implies the printed conjecture."
+
+acknowledgements: >-
+  See CREDITS.md for the contributions of the authors of the earlier
+  reductions, the grid argument, the prime estimates, the GRH proof,
+  and the Lean and Mathlib communities.

@@ -1,16 +1,19 @@
 /-
 Erdős 470(ii). Averaging the multiplicative rectangles.
-Lean and Mathlib v4.33.1. SPDX-License-Identifier: Apache-2.0
+SPDX-License-Identifier: Apache-2.0
 
 Window.rectangle_saving bounds the error in replacing a rectangle sum by
 integrals with shifts dX/m and em. The proof uses rational approximation,
 translation of finite sums, and the resonance count from Erdos470Local.
-It covers both the change of variables preceding (5) and the averaging in (5).
-It does not assume or establish LocalMeanSquare.
+The estimate includes both the change of variables and the averaging step.
 -/
-import Erdos470Local
-import Mathlib.NumberTheory.DiophantineApproximation.Basic
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
+module
+
+public import Erdos470Local
+public import Mathlib.NumberTheory.DiophantineApproximation.Basic
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
+
+@[expose] public section
 
 /-! ## Nonexceptional rotations -/
 
@@ -180,7 +183,6 @@ theorem count {M X U v : ℝ} (m : 0<M) (u : 0<U) (xp : 0<X) (mx : M^2 ≤ 4*X)
     _ = _ := by rw [sum_const,Nat.card_Icc,Nat.add_sub_cancel,nsmul_eq_mul]
 
 end Local470.Rotation
-#print axioms Local470.Rotation.count
 
 /-! ## Averaging by translation -/
 
@@ -278,7 +280,6 @@ theorem orbit_bound {Q R : ℕ} {x B C : ℝ} (U : ℕ)
   exact z
 
 end Local470.Rotation
-#print axioms Local470.Rotation.orbit_bound
 
 /-! ## The averaged rotation bound -/
 
@@ -334,7 +335,6 @@ theorem average {M X v B C : ℝ} {U Q R : ℕ} (T : Finset ℕ) (G : ℕ → �
   ring
 
 end Local470.Rotation
-#print axioms Local470.Rotation.average
 
 /-! ## Periodization of compactly supported rows -/
 
@@ -508,7 +508,6 @@ theorem sample_mean {v X D : ℝ} {f : ℝ → ℝ}
       rw [integral_comp_mul_left f vp.ne',mul_zero,mass_expand low hK hf cf,smul_eq_mul]
 
 end Local470.Block
-#print axioms Local470.Block.sample_mean
 
 /-! ## Uniform estimates for moving rows -/
 
@@ -788,7 +787,6 @@ theorem quadrature {v : ℝ} {N U Q R : ℕ}
 
 end Rows
 end Local470.Block
-#print axioms Local470.Block.Rows.quadrature
 
 /-! ## Four translates of a common window -/
 
@@ -875,7 +873,7 @@ lemma rows {M d e : ℝ} (p : 0<M) (width : M≤D) (away : 2*D<X) (scale : M^2�
   unfold δ
   ring
 
-/-- Finite form of (5). The shifts dX/m and em vary on both sides. -/
+/-- Finite averaging identity. The shifts dX/m and em vary on both sides. -/
 theorem moving_quadrature {M d e v : ℝ} {N U Q R : ℕ}
     (p : 0<M) (width : M≤D) (away : 2*D<X) (scale : M^2≤4*X)
     (hd : |d| * X≤D*M) (he : |e|≤4*(D/M))
@@ -889,7 +887,6 @@ theorem moving_quadrature {M d e v : ℝ} {N U Q R : ℕ}
 
 end Window
 end Local470.Block
-#print axioms Local470.Block.Window.moving_quadrature
 
 /-! ## Replacing the original products -/
 
@@ -981,7 +978,6 @@ theorem rectangles {M d e v : ℝ} {N U Q R : ℕ}
 
 end Window
 end Local470.Block
-#print axioms Local470.Block.Window.rectangles
 
 /-! ## Choice of parameters and the quantitative saving -/
 
@@ -1078,7 +1074,7 @@ lemma relative_bound {τ η d u q r c Z : ℝ} (hz : 1≤Z)
   simp only [div_eq_mul_inv] at a b b' f g j k t ⊢
   linarith only [a,b,b',f,g,j,k,t]
 
-/-- A quantitative saving for (5) with the original products on the left.
+/-- A quantitative saving for the averaging integral with the original products on the left.
 Z can be chosen freely subject to D Z^7 ≤ h². Block length and both
 Dirichlet cutoffs are chosen inside the proof. -/
 theorem Window.rectangle_saving {W : ℝ → ℝ} {D M S h d e v Z : ℝ} {N : ℕ}
@@ -1111,4 +1107,3 @@ theorem Window.rectangle_saving {W : ℝ → ℝ} {D M S h d e v Z : ℝ} {N : �
     ql qr rl rr ul ur
 
 end Local470.Block
-#print axioms Local470.Block.Window.rectangle_saving

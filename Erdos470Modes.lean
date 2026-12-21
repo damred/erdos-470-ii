@@ -1,15 +1,19 @@
 /-
 Erdős 470(ii). Quadratic phases in finite Fourier sums.
-Lean and Mathlib v4.33.1. SPDX-License-Identifier: Apache-2.0
+SPDX-License-Identifier: Apache-2.0
 
 These finite lemmas do not assume any estimate on primes. The goal is
 to avoid importing the complete U³ estimate by retaining the signs in
 the rectangle sum. The role of quadratic phases in the product grid
 is inspired by grp06/erdos-470, primitive/primitive.tex, sections 7–8.
 Here the treatment uses discrete Fourier inversion and a pair of integer
-differences. The analytic input in Erdos470Paper is still external.
+differences. Erdos470Mellin relates the quadratic estimates to twisted prime sums.
 -/
-import Erdos470Energy
+module
+
+public import Erdos470Energy
+
+@[expose] public section
 
 /-! ## Centered frequencies and the geometric sum -/
 
@@ -55,7 +59,6 @@ lemma sin_unit {v : ℝ} (hv : 0≤v) (up : v≤1) :
   have g := small (1-v) (by linarith) (by linarith)
   rw [mul_sub,mul_one,Real.sin_pi_sub] at g
   exact (min_le_right _ _).trans g
-
 
 lemma chord {x : ℝ} (h : |x| ≤ 1/2) : 2*|x| ≤ ‖e x-1‖ := by
   have sm : |x| ≤ Real.sin (π*|x|) := by
@@ -589,6 +592,3 @@ theorem inverse {K B θ : ℝ} {A : ℕ} (big : 10≤K) (wide : K^8≤A) (tall :
   field_simp
   nlinarith
 end Local470.Mode
-#print axioms Local470.Mode.line_mass
-#print axioms Local470.Mode.inverse
-#print axioms Local470.Mode.strip_count

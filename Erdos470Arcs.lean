@@ -1,6 +1,6 @@
 /-
 Erdős 470(ii). Control of the resonant frequencies in a product grid.
-Lean and Mathlib v4.33.1. SPDX-License-Identifier: Apache-2.0
+SPDX-License-Identifier: Apache-2.0
 
 The input Cancellation bounds individual quadratic sums. Frame.hit_total
 uses it to bound the aggregate mass of near-integer frequencies. The
@@ -8,7 +8,11 @@ first-difference and geometric-sum estimates control the other terms
 without cancellation hypotheses. Frame.row_bound keeps the signs until
 after summing over column differences.
 -/
-import Erdos470Modes
+module
+
+public import Erdos470Modes
+
+@[expose] public section
 
 /-! ## Parameters and the sum over rational slopes -/
 
@@ -674,6 +678,3 @@ lemma row_bound (p : 10≤R) (bp : 1≤B) (small : S^4 ≤ R) (width : R^10≤h)
 
 end Frame
 end Local470.Mode
-#print axioms Local470.Mode.Frame.hit_total
-#print axioms Local470.Mode.Frame.tail
-#print axioms Local470.Mode.Frame.row_bound

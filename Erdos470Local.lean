@@ -1,12 +1,12 @@
 /-
 Erdős 470(ii). The local mean-square criterion.
-Lean v4.35.0. SPDX-License-Identifier: Apache-2.0
+SPDX-License-Identifier: Apache-2.0
 
-This standalone file checks the divisor argument, the geometric matching,
+This module covers the divisor argument, the geometric matching,
 the exact local variance criterion, and finite estimates
 used in the bilinear argument. Local470.infinite takes LocalMeanSquare
-as an explicit hypothesis. The analytic proof proposed in the accompanying
-manuscript is outside this formalization.
+as an explicit hypothesis. Erdos470Quadratic supplies the variance estimate
+from quadratic input, which the subsequent analytic modules discharge.
 
 The definition and initial sufficient condition are adapted from
   google-deepmind/formal-conjectures at 9097e2f90e66, ErdosProblems/470.lean
@@ -15,21 +15,25 @@ The definition and initial sufficient condition are adapted from
 The original divisor argument credits @ivillar and @biondadave.
 The central construction is due to G. Melfi, JNT 147 (2015).
 -/
-import Mathlib.Data.Nat.Find
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Tactic.NormNum.Prime
-import Mathlib.Data.Nat.Choose.Factorization
-import Mathlib.NumberTheory.Primorial
-import Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt
-import Mathlib.NumberTheory.ArithmeticFunction.Misc
-import Mathlib.Algebra.GCDMonoid.Nat
-import Mathlib.NumberTheory.FactorisationProperties
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Mathlib.Data.Nat.Find
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Tactic.NormNum.Prime
+public import Mathlib.Data.Nat.Choose.Factorization
+public import Mathlib.NumberTheory.Primorial
+public import Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt
+public import Mathlib.NumberTheory.ArithmeticFunction.Misc
+public import Mathlib.Algebra.GCDMonoid.Nat
+public import Mathlib.NumberTheory.FactorisationProperties
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.IntervalCases
+public import Mathlib.Tactic.FieldSimp
+
+@[expose] public section
 
 namespace Erdos470
 def PrimitiveWeird (n : ℕ) := n.Weird ∧ ∀ d ∈ n.properDivisors, ¬d.Weird
@@ -356,7 +360,7 @@ def Sparse (k : ℕ) := Gap470.Absent k
 def P (n h : ℕ) := ((box n h).filter Nat.Prime).card
 open Filter
 lemma infinite (often : ∃ᶠ k in atTop, ¬Sparse k) :
-    Set.Infinite Erdos470.PrimitiveWeird := by
+    Set.Infinite {n : ℕ | Erdos470.PrimitiveWeird n} := by
   intro finite
   obtain ⟨B,hB⟩ := finite.bddAbove
   obtain ⟨k,hit,hk⟩ := (often.and_eventually (eventually_ge_atTop B)).exists
@@ -470,7 +474,6 @@ theorem triangle {k S j p q v h : ℕ} (he : S+1=2^(k+1)) (f : Fit S j v h)
     ans.1 ans.2 (by omega),by omega,by omega,by omega⟩
 
 end Fold470
-#print axioms Fold470.triangle
 
 /-! ## The two branches of the matching -/
 
@@ -550,7 +553,6 @@ theorem forced_empty {S k j v h i : ℕ} (he : S+1=2^(k+1)) (f : Fit S j v h)
   exact miss ⟨p,q,pp,pq,gt,low.trans high,w⟩
 
 end Fold470
-#print axioms Fold470.forced_empty
 
 /-! ## Disjoint starts and the cost of failure -/
 
@@ -667,14 +669,13 @@ theorem infinite_of_factor
     (often : ∃ᶠ k in atTop, ∃ (S v h : ℕ) (J : Finset ℕ), S+1=2^(k+1) ∧
       (∀ j ∈ J, Fit S j v h) ∧ 1100*h≤v ∧
       100*(region S v J).card*squares (region S v J) h < 199*(total (region S v J) h)^2) :
-    Set.Infinite Erdos470.PrimitiveWeird := by
+    Set.Infinite {n : ℕ | Erdos470.PrimitiveWeird n} := by
   apply Wide470.infinite
   apply often.mono
   rintro k ⟨S,v,h,J,he,fits,wide,good⟩ miss
   exact (Nat.not_le_of_lt good) (factor he fits wide miss)
 
 end Fold470
-#print axioms Fold470.infinite_of_factor
 
 /-! ## An explicit choice of ordinary intervals -/
 
@@ -800,7 +801,6 @@ theorem in_band {S u h : ℕ} (a : Setting S u h) :
   omega
 
 end Fold470
-#print axioms Fold470.in_band
 
 /-! ## Prime coverage and second moments -/
 
@@ -884,7 +884,6 @@ theorem automatic {k m : ℕ} (b : valid k m) : Setting (S₀ k) (U k m) (H m) :
   omega
 
 end Fold470
-
 
 /-! ## Moving intervals and the adjoint identity -/
 
@@ -976,8 +975,6 @@ lemma location {S u h : ℕ} (g : Setting S u h) :
   omega
 
 end Local470
-#print axioms Local470.adjoint
-#print axioms Local470.location
 
 /-! ## A sufficient local mean-square estimate -/
 
@@ -1101,10 +1098,8 @@ theorem witness (analytic : LocalMeanSquare) :
   push_cast at h
   nlinarith only [h,show 0<(U (k n) (m n):ℝ)*(side n:ℝ)^3 by positivity]
 
-#print axioms Local470.all_of_selected
-
 theorem infinite (analytic : LocalMeanSquare) :
-    Set.Infinite Erdos470.PrimitiveWeird := by
+    Set.Infinite {n : ℕ | Erdos470.PrimitiveWeird n} := by
   apply Wide470.infinite
   rw [frequently_atTop]
   intro b
@@ -1113,9 +1108,6 @@ theorem infinite (analytic : LocalMeanSquare) :
   exact ⟨k n,by have := k_bounds n; omega,ok⟩
 
 end Local470
-#print axioms Local470.cost
-#print axioms Local470.witness
-#print axioms Local470.infinite
 
 /-! ## Finite inequalities for the bilinear estimate -/
 
@@ -1186,8 +1178,6 @@ theorem shift_energy {α : Type} [DecidableEq α] (I : Finset α) (count : α �
   exact mul_le_mul_of_nonneg_right (h i hi).2 (h i hi).1
 
 end Local470
-#print axioms Local470.bilinear_fourth
-#print axioms Local470.shift_energy
 
 /-! ## Counting near-integral slopes -/
 
@@ -1277,7 +1267,6 @@ theorem resonance_count {M U r δ start : ℝ} {C H : ℕ}
   exact bound
 
 end Local470
-#print axioms Local470.resonance_count
 
 /-! ## Concentration in one shift square -/
 
@@ -1398,4 +1387,3 @@ theorem tile_count (T : Finset Triple) {X a b ρ E R : ℕ}
 
 end Triple
 end Local470
-#print axioms Local470.Triple.tile_count

@@ -1,6 +1,6 @@
 /-
 Erdős 470(ii). From twisted prime sums to the quadratic estimate.
-Lean v4.35.0. SPDX-License-Identifier: Apache-2.0
+SPDX-License-Identifier: Apache-2.0
 
 The rational quadratic coefficient permits extraction of a real
 logarithmic phase and a periodic factor. Ordinary partial summation
@@ -8,8 +8,12 @@ pays for the change in phase across the interval. The high linear
 frequencies are bounded directly using the smoothness of the tent.
 Mellin.PrefixBounds states the two remaining bounds for prime sums.
 -/
-import Erdos470Quadratic
-import Erdos470Transfer
+module
+
+public import Erdos470Quadratic
+public import Erdos470Transfer
+
+@[expose] public section
 
 /-! ## Scale inequalities and summation by parts -/
 
@@ -813,7 +817,7 @@ theorem quadratic {n : ℕ} (u : Large n) (h : PrefixBounds n) : QuadraticInput 
   intro z hz θ
   exact u.reduce h (fraction u.big hz) θ
 
-theorem erdos_470_ii (h : ∃ᶠ n in atTop, PrefixBounds n) : Set.Infinite Erdos470.PrimitiveWeird :=
+theorem erdos_470_ii (h : ∃ᶠ n in atTop, PrefixBounds n) : Set.Infinite {n : ℕ | Erdos470.PrimitiveWeird n} :=
   Mode.erdos_470_ii ((h.and_eventually eventual).mono (fun _ z => quadratic z.2 z.1))
 
 theorem family (h : ∀ᶠ n in atTop, PrefixBounds n) :
@@ -822,8 +826,3 @@ theorem family (h : ∀ᶠ n in atTop, PrefixBounds n) :
   Mode.family ((h.and eventual).mono (fun _ z => quadratic z.2 z.1))
 
 end Local470.Mellin
-#print axioms Local470.Mellin.Large.weyl
-#print axioms Local470.Mellin.derivative
-#print axioms Local470.Mellin.quadratic
-#print axioms Local470.Mellin.erdos_470_ii
-#print axioms Local470.Mellin.family

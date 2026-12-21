@@ -1,14 +1,18 @@
 /-
 Erdős 470(ii). A quadratic-sum criterion independent of the U³ theorem.
-Lean v4.35.0. SPDX-License-Identifier: Apache-2.0
+SPDX-License-Identifier: Apache-2.0
 
 The argument uses the discrete estimates of Erdos470Modes and Erdos470Arcs.
 Layout.cover and Layout.overlap control changes of variables on the grid.
 The resulting bound supplies the Type II input. Frequency zero supplies
 the mean needed by Type I. Mode.erdos_470_ii assumes QuadraticInput for
-arbitrarily large n. This file does not establish that prime estimate.
+arbitrarily large n. Erdos470Mellin reduces this estimate to bounds on prime sums.
 -/
-import Erdos470Arcs
+module
+
+public import Erdos470Arcs
+
+@[expose] public section
 
 /-! ## Multiplicity and coverage of the shifted rows -/
 
@@ -684,7 +688,7 @@ theorem local_mean_square (energy : ∀ᶠ n in atTop, QuadraticInput n) :
 
 /-- Infinitude requires only an unbounded sequence of successful quadratic estimates. -/
 theorem erdos_470_ii (energy : ∃ᶠ n in atTop, QuadraticInput n) :
-    Set.Infinite Erdos470.PrimitiveWeird := by
+    Set.Infinite {n : ℕ | Erdos470.PrimitiveWeird n} := by
   apply infinite_of_frequent_small
   apply (energy.and_eventually (variance.and
     ((coefficient_small (by norm_num : (0:ℝ)<6000/2^38)).and
@@ -703,8 +707,3 @@ theorem family (h : ∀ᶠ n in atTop, QuadraticInput n) :
   all_of_selected (Local470.witness (local_mean_square h))
 
 end Local470.Mode
-#print axioms Local470.Mode.Layout.row_total
-#print axioms Local470.Mode.blocks
-#print axioms Local470.Mode.prime
-#print axioms Local470.Mode.erdos_470_ii
-#print axioms Local470.Mode.family

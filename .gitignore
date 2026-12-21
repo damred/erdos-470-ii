@@ -6,5 +6,5 @@
 *.ir
 *.trace
 *.log
-objects*/
-check.*/
+*.ndjson
+*.ndjson.zst

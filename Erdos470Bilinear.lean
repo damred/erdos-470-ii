@@ -1,15 +1,19 @@
 /-
 Erdős 470(ii). The bilinear estimate for the actual prime weights.
-Lean v4.35.0. SPDX-License-Identifier: Apache-2.0
+SPDX-License-Identifier: Apache-2.0
 
-Bilinear.saving deduces a quantitative form of (3) from a bound on the
+Bilinear.saving deduces a bilinear estimate from a bound on the
 third Gowers energy. A fixed partition suffices because the inner row
 correlations are squared before the summation region is enlarged.
 Mean.infinite_of_prime_upper uses the same energy input at a fixed
 threshold together with a one-sided upper bound for the weighted prime
-sum. Both analytic bounds remain hypotheses.
+sum. This implication assumes both analytic bounds.
 -/
-import Erdos470Shifts
+module
+
+public import Erdos470Shifts
+
+@[expose] public section
 
 /-! ## Column differences and finite support -/
 
@@ -160,7 +164,6 @@ lemma fixed_block {W : ℝ → ℝ} {M D h : ℝ} (s : Supported W (D*h) D)
     (by positivity) (by positivity)).trans_eq (by field_simp)
 
 end Local470.Bilinear
-#print axioms Local470.Bilinear.fixed_block
 
 /-! ## Adding cross-block pairs and summing row differences -/
 
@@ -241,7 +244,6 @@ lemma rectangle_identity {n : ℕ} (a : 5≤n) {M : ℝ} (p : 0<M) {v : ℕ}
     (Nat.cast_nonneg _) h j
 
 end Local470.Bilinear
-#print axioms Local470.Bilinear.rectangle_identity
 
 /-! ## Hölder across blocks -/
 
@@ -331,14 +333,13 @@ theorem partition {W : ℝ → ℝ} {M D h : ℝ} (s : Supported W (D*h) D)
   split_ifs <;> positivity
 
 end Local470.Bilinear
-#print axioms Local470.Bilinear.partition
 
 /-! ## The fourth-power estimate -/
 
 namespace Local470.Bilinear
 open Finset Block Smooth Filter
 
-/-- Fourth-power form of (3) on the dyadic sequence. The coefficients are
+/-- Fourth-power bilinear estimate on the dyadic sequence. The coefficients are
 arbitrary real functions bounded by one, and the sum over columns is finite
 by the support of the interpolated prime weight. -/
 theorem estimate :
@@ -388,7 +389,6 @@ theorem estimate :
   exact le_of_eq (by field_simp; ring)
 
 end Local470.Bilinear
-#print axioms Local470.Bilinear.estimate
 
 /-! ## A prescribed saving from the third Gowers energy -/
 
@@ -450,7 +450,6 @@ theorem saving :
   exact mul_le_mul_of_nonneg_left (absorb q (by linarith : 0<P) budget tail) (by positivity)
 
 end Local470.Bilinear
-#print axioms Local470.Bilinear.saving
 
 /-! ## Bounding the mean by the same correlation energy -/
 
@@ -516,7 +515,6 @@ lemma via_energy {n : ℕ} {P : ℝ} (input : ThirdEnergy n P) (I E : Finset ℤ
   exact (power inside dif).trans (mul_le_mul_of_nonneg_left b (by positivity))
 
 end Local470.Mean
-#print axioms Local470.Mean.via_energy
 
 /-! ## Restricting the interpolated sum to the original interval -/
 
@@ -585,7 +583,6 @@ lemma total_bound {n : ℕ} {P : ℝ} (a : 5≤n) (input : ThirdEnergy n P) (pp 
       (by exact_mod_cast count) _) (by positivity))
 
 end Local470.Mean
-#print axioms Local470.Mean.total_bound
 
 /-! ## A one-sided sufficient condition for infinitude -/
 
@@ -640,7 +637,7 @@ theorem small_mean {n : ℕ} (a : 5≤n) (input : ThirdEnergy n (2^64)) :
 prime-sum hypothesis is one-sided and only needed on a cofinal subsequence. -/
 theorem infinite_of_prime_upper
     (often : ∃ᶠ n in atTop, ThirdEnergy n (2^64) ∧ primeSum n ≤ (D n:ℝ)/2^26) :
-    Set.Infinite Erdos470.PrimitiveWeird := by
+    Set.Infinite {n : ℕ | Erdos470.PrimitiveWeird n} := by
   apply infinite_of_weighted
   apply (often.and_eventually (eventually_ge_atTop 5)).mono
   rintro n ⟨⟨input,bound⟩,age⟩
@@ -648,5 +645,3 @@ theorem infinite_of_prime_upper
   linarith only [(abs_le.mp (small_mean age input)).1,bound,dp]
 
 end Local470.Mean
-#print axioms Local470.Mean.small_mean
-#print axioms Local470.Mean.infinite_of_prime_upper

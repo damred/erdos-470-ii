@@ -2,9 +2,13 @@
 G. Melfi, On the conditional infiniteness of primitive weird numbers,
 J. Number Theory 147 (2015), 508–514, §4, Conjecture 1 (p. 512).
 https://doi.org/10.1016/j.jnt.2014.07.024
-Lean v4.35.0. SPDX-License-Identifier: Apache-2.0
+SPDX-License-Identifier: Apache-2.0
 -/
-import Erdos470Solution
+module
+
+public import Erdos470Solution
+
+@[expose] public section
 
 namespace Erdos470
 open Filter
@@ -27,6 +31,3 @@ theorem melfi_conjecture_1 :
     _ ≤ 2^k * p * q := Nat.le_mul_of_pos_right _ hq.pos
 
 end Erdos470
-
-#check Erdos470.melfi_conjecture_1
-#print axioms Erdos470.melfi_conjecture_1

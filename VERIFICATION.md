@@ -1,20 +1,65 @@
-# Verification record
+# Verifying the proof
 
-## Pinned proof source
+Lean 4.37.0 compiled the three unconditional theorems in
+[Erdos470Answer.lean](Erdos470Answer.lean). Each axiom report lists only
+`propext`, `Classical.choice` and `Quot.sound`. Independent replay covered
+the reduction to Dirichlet nonvanishing. Full replay including the community
+GRH proof and a sandboxed Comparator verdict have not been obtained.
 
-The 19 Lean modules in this standalone snapshot are copied without changes from the development source snapshot `f7bd4f9c0c7fe7e5532d74817b8d5e229ee6fb4e`, via its subsequent documentation commit `4bd50d010eb12876569e4060d94c050160f4587d`. The latter did not change any Lean source file. See [SOURCE-BLOBS.tsv](SOURCE-BLOBS.tsv) for their original Git blob identifiers.
+## Build from source
 
-| Dependency | Pinned revision |
-| --- | --- |
-| Lean | `4.35.0` |
-| Mathlib | `56a005855ea17e0b0958f73ec801ae140b0a1679` |
-| [lsernau/grh-lean](https://github.com/lsernau/grh-lean), grh-compact | `72fead102f663d5c7a407964a13dc0cf9d977207` |
-| [Vlado-V/ordinary-chowla](https://github.com/Vlado-V/ordinary-chowla) | `eb022d3b81880c295389e55757edebb56e03eb8d` |
+Use Elan to select the version in [lean-toolchain](lean-toolchain).
+Start in a fresh checkout and keep the dependency revisions in
+[lake-manifest.json](lake-manifest.json).
 
-## Verification results
+```sh
+lake build Erdos470Challenge
+lake build Erdos470Answer
+lake build --no-build Erdos470Challenge Erdos470Answer
+git diff --exit-code HEAD -- lake-manifest.json
+```
 
-The local proof was compiled and checked using Lean 4.35.0 with the pinned upstream dependencies. All 19 proof modules passed kernel replay against their imports. The four final declarations depend only on `propext`, `Classical.choice` and `Quot.sound`.
+[The Challenge](Erdos470Challenge.lean) imports only Mathlib. Its three
+`sorry` warnings correspond to the statements supplied to Comparator.
+The Answer declares the same names in a separate import graph and prints
+the axioms of `Erdos470.Palomar.all_exponents`,
+`Erdos470.Palomar.erdos_470_ii` and `Erdos470.Palomar.melfi_1`.
 
-The [original verification log](verification-grh.txt) also records three optional modules and a check of the expanded theorem statements using the restored build.
+The local build used cached dependencies. For faster builds, the pinned
+[community GRH project](https://github.com/leanprover-community/riemann-hypothesis/blob/e4c51f63647fd340b15d335fee469aa5e59cf9f3/CACHE.md)
+documents its prebuilt artifacts. Cache integrity checks establish which
+files were downloaded. Independent verification requires checking the proofs.
 
-A clean end-to-end build using the [standalone reproduction script](check-grh.sh) remains to be performed.
+## Replay the reduction
+
+[Erdos470GRH.lean](Erdos470GRH.lean) proves infinitude and the family
+theorem assuming `DirichletLNonvanishingRightOfHalf`.
+[Erdos470Solution.lean](Erdos470Solution.lean) discharges this premise
+using the community proof. The following export stops at the premise.
+
+```sh
+lake env leanexport Erdos470GRH -- Local470.Analytic.erdos_470_ii Local470.Analytic.family > ../conditional.ndjson
+leanchecker --from-export ../conditional.ndjson
+con-ron --verified ../conditional.ndjson
+```
+
+Lean’s kernel accepted this export. In verified mode, con-ron accepted
+71,268 declarations. The SHA-256 digest of the exported file was
+`7de861230ce485fc119bd7bf9ef09fbeafa6bd671c5c8872bbfc3930b70cd64d`.
+
+## Compare the statements and proofs
+
+Use a separate fresh checkout on Linux with Bubblewrap enabled.
+Run Comparator before any other Lake command in that checkout.
+
+```sh
+test ! -e .lake || exit 1
+lake comparator --config comparator.json --json > ../erdos470-comparator.json
+status=$?
+git diff --exit-code HEAD -- lake-manifest.json || exit 1
+exit "$status"
+```
+
+[comparator.json](comparator.json) lists the three declarations and the
+permitted axioms. The [Palomar verifier](https://github.com/PalomarRegistry/PalomarSubmission/tree/3b141ab0924673aa660985e7c1b3ac51442e5663)
+also runs con-ron separately.

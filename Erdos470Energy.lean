@@ -1,16 +1,20 @@
 /-
 Erdős 470(ii). Reduction to one quantitative third Gowers energy bound.
-Lean v4.35.0. SPDX-License-Identifier: Apache-2.0
+SPDX-License-Identifier: Apache-2.0
 
 Gain.prime_from_energy proves the weighted prime-sum estimate from the
 energy estimate. Gain.variance_from_energy then bounds the local variance.
 Gain.infinite needs the energy estimate only on a cofinal subsequence.
 
-The remaining input is ThirdEnergy n (n^300), an upper bound D^4/n^1500
+The hypothesis is ThirdEnergy n (n^300), an upper bound D^4/n^1500
 for the sum of squared signed four-point correlations of the actual
 smoothed weights. This module does not establish that input.
 -/
-import Erdos470Rough
+module
+
+public import Erdos470Rough
+
+@[expose] public section
 
 /-! ## Cutoffs and the exceptional range -/
 
@@ -100,7 +104,6 @@ lemma sparse {n : ℕ} (a : 5≤n) :
   linarith only [Nat.cast_nonneg (α:=ℝ) (D n)]
 
 end Local470.Gain
-#print axioms Local470.Gain.sparse
 
 /-! ## The polynomial loss and the exponential saving -/
 
@@ -408,7 +411,7 @@ theorem local_mean_square (energy : ∀ᶠ n in atTop, ThirdEnergy n (P n)) :
 /-- The arithmetic conclusion needs the Gowers energy bound only for
 arbitrarily large n. This bound is the remaining hypothesis. -/
 theorem infinite (energy : ∃ᶠ n in atTop, ThirdEnergy n (P n)) :
-    Set.Infinite Erdos470.PrimitiveWeird := by
+    Set.Infinite {n : ℕ | Erdos470.PrimitiveWeird n} := by
   apply infinite_of_frequent_small
   apply (energy.and_eventually (variance_from_energy.and
     ((coefficient_small (by norm_num : (0:ℝ)<6000/2^38)).and
@@ -421,7 +424,3 @@ theorem infinite (energy : ∃ᶠ n in atTop, ThirdEnergy n (P n)) :
   linarith only [le,show 0<(D n:ℝ)*(side n:ℝ)^2 by positivity]
 
 end Local470.Gain
-#print axioms Local470.Gain.prime_from_energy
-#print axioms Local470.Gain.variance_from_energy
-#print axioms Local470.Gain.local_mean_square
-#print axioms Local470.Gain.infinite

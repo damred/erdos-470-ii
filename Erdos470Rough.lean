@@ -1,12 +1,16 @@
 /-
 Erdős 470(ii). An elementary upper sieve for the least-factor range.
-Lean v4.35.0. SPDX-License-Identifier: Apache-2.0
+SPDX-License-Identifier: Apache-2.0
 
 Rough.thin_bound counts integers whose least prime factor is between
 y and y * 2^j. Apply the same upper sieve to the prime factor and the
 cofactor, counting each integer by its least prime divisor.
 -/
-import Erdos470Sieve
+module
+
+public import Erdos470Sieve
+
+@[expose] public section
 
 /-! ## Divisibility indicators with mean zero -/
 
@@ -175,7 +179,6 @@ lemma periods {L N : ℕ} (lp : 0<L) (f : ℕ → ℝ) (sup : ∀ i, |f i|≤1)
   exact b
 
 end Local470.Rough
-#print axioms Local470.Rough.orthogonal
 
 /-! ## A second moment upper bound on an arbitrary interval -/
 
@@ -277,7 +280,6 @@ theorem clean_bound (v N z : ℕ) (large : z^4≤N) (positive : 1≤mass z) :
   linarith only [x,mul_le_mul_of_nonneg_left positive (Nat.cast_nonneg N)]
 
 end Local470.Rough
-#print axioms Local470.Rough.clean_bound
 
 /-! ## Reciprocals of squarefree moduli -/
 
@@ -381,7 +383,6 @@ theorem upper (v N k : ℕ) (enough : 8≤k) (size : (8^k)^4 ≤ N) :
   linarith only [h,mul_le_mul_of_nonneg_left mp (Nat.cast_nonneg (clean v N (8^k)).card)]
 
 end Local470.Rough
-#print axioms Local470.Rough.upper
 
 /-! ## Counting both factors -/
 
@@ -516,4 +517,3 @@ theorem thin_bound {n y k : ℕ} (a : 5≤n) (enough : 8≤k) (low : 8^k≤y)
     exact_mod_cast (card_le_card sub).trans (card_union_le _ _)
 
 end Local470.Rough
-#print axioms Local470.Rough.thin_bound

@@ -1,15 +1,19 @@
 /-
 Erdős 470(ii). Arithmetic progressions for logarithmically twisted primes.
-Lean v4.35.0. SPDX-License-Identifier: Apache-2.0
+SPDX-License-Identifier: Apache-2.0
 
 This file uses the explicit formula library of ErdosGRH and the
 shifted-pole prime sum of Chowla.PrimeTwist. Only sharp prefixes are
 needed. The weights on residue classes can be arbitrary complex
 numbers of modulus one. The lower endpoint excludes primes dividing q.
 -/
-import Chowla.PrimeTwist.PrimeSum
-import ErdosGRH.Bridge.Zeta
-import ErdosGRH.Bridge.Orthogonality
+module
+
+public import Chowla.PrimeTwist.PrimeSum
+public import ErdosGRH.Bridge.Zeta
+public import ErdosGRH.Bridge.Orthogonality
+
+@[expose] public section
 
 namespace Local470.Analytic
 open Finset ErdosGRH Chowla.PrimeTwist
@@ -129,6 +133,3 @@ theorem ordinary (h : DirichletLNonvanishingRightOfHalf) :
 
 end
 end Local470.Analytic
-
-#print axioms Local470.Analytic.ordinary
-#print axioms Local470.Analytic.periodic

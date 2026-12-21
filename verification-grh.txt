@@ -1,0 +1,100 @@
+Erdős 470(ii) • all sufficiently large exponents • Linux x86-64
+Proof sources in damred/math at f7bd4f9c0c7fe7e5532d74817b8d5e229ee6fb4e
+Object cache at 89a12a05679261db44900c86c26ece5f4acca327
+Index SHA-256 99abdc44885f8969b2aa02fc716bf23f7b39647ab33ae6726e64b04ddeb3ea63
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+lsernau/grh-lean 72fead102f663d5c7a407964a13dc0cf9d977207 (grh-compact)
+Vlado-V/ordinary-chowla eb022d3b81880c295389e55757edebb56e03eb8d
+
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+This run compiled the local proof with the pinned Mathlib environment and
+the previously built GRH, ordinary-chowla and Erdos470Character imports.
+The other 18 modules in the direct proof and the 3 optional modules were
+compiled from source. Each of the 22 project modules was replayed against
+its imports. This is a local kernel replay. The run did not perform a fresh
+rebuild or a separate audit of all upstream declarations. The Git checkout
+and Lake download steps of check-grh.sh were not run in this workspace.
+
+Lean output for Erdos470Solution.lean (exit code 0)
+Erdos470.primitiveWeird_all_exponents :
+  ∀ᶠ (k : ℕ) in Filter.atTop, ∃ p q, Nat.Prime p ∧ Nat.Prime q ∧ 2 < p ∧ p < q ∧ Erdos470.PrimitiveWeird (2 ^ k * p * q)
+'Erdos470.primitiveWeird_all_exponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos470.erdos_470.parts.ii : Set.Infinite Erdos470.PrimitiveWeird
+'Erdos470.erdos_470.parts.ii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos470.primitiveWeird_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean output for Erdos470Melfi.lean (exit code 0)
+Erdos470.melfi_conjecture_1 :
+  {m |
+      Erdos470.PrimitiveWeird m ∧
+        ∃ k p q, 0 < k ∧ Nat.Prime p ∧ Nat.Prime q ∧ 2 < p ∧ p < q ∧ m = 2 ^ k * p * q}.Infinite
+'Erdos470.melfi_conjecture_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+leanchecker --verbose, invoked separately for each proof module (all exit codes 0)
+replaying Erdos470Local
+replaying Erdos470Quadrature
+replaying Erdos470Smooth
+replaying Erdos470Shifts
+replaying Erdos470Bilinear
+replaying Erdos470Linear
+replaying Erdos470Sieve
+replaying Erdos470Rough
+replaying Erdos470Energy
+replaying Erdos470Transfer
+replaying Erdos470Modes
+replaying Erdos470Arcs
+replaying Erdos470Quadratic
+replaying Erdos470Mellin
+replaying Erdos470Bounds
+replaying Erdos470Character
+replaying Erdos470GRH
+replaying Erdos470Solution
+replaying Erdos470Melfi
+
+Optional conditional route, outside the final import chain (all exit codes 0)
+replaying Erdos470Model
+replaying Erdos470Source
+replaying Erdos470Paper
+
+Archive and restoration checks
+19 project source SHA-256 hashes checked
+837 modules, 933 files, 2,780,786,240 bytes
+25 packs, 265 Base64 files, 175,109,343 encoded bytes
+All 290 manifest and part blob IDs matched the index and the private Git tree.
+The updated packs were round-trip tested and extracted into a separate
+directory by restore-grh.py --check-source. The other 766 files shared
+storage with the preceding restore. The installer checked SHA-256 hashes
+for all files. The restored local objects matched the compiled proof.
+
+Exact statements from check-grh.sh
+A fresh Lean process had only the restored object directory, the pinned
+Mathlib environment and the Lean distribution on its search path.
+
+import Erdos470Melfi
+open Filter
+-- Fully expanded statement. The exponent is arbitrary beyond one threshold.
+example : ∃ K : ℕ, ∀ k ≥ K, ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ 2 < p ∧ p < q ∧
+    (2^k*p*q).Weird ∧ ∀ d ∈ (2^k*p*q).properDivisors, ¬d.Weird :=
+  eventually_atTop.1 Erdos470.primitiveWeird_all_exponents
+example : Set.Infinite {n : ℕ | n.Weird ∧ ∀ d ∈ n.properDivisors, ¬d.Weird} :=
+  Erdos470.erdos_470.parts.ii
+example : ∀ᶠ n : ℕ in atTop, ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ 2 < p ∧ p < q ∧
+    Erdos470.PrimitiveWeird (2^(3*n^10)*p*q) :=
+  Erdos470.primitiveWeird_family
+example : Set.Infinite {m : ℕ | (m.Weird ∧ ∀ d ∈ m.properDivisors, ¬d.Weird) ∧
+    ∃ k p q : ℕ, 0 < k ∧ p.Prime ∧ q.Prime ∧ 2 < p ∧ p < q ∧ m = 2^k * p * q} :=
+  Erdos470.melfi_conjecture_1
+#check Erdos470.primitiveWeird_all_exponents
+#print axioms Erdos470.primitiveWeird_all_exponents
+#print axioms Erdos470.melfi_conjecture_1
+#print axioms Erdos470.erdos_470.parts.ii
+#print axioms Erdos470.primitiveWeird_family
+
+Lean output from the restored build (exit code 0)
+Erdos470.primitiveWeird_all_exponents :
+  ∀ᶠ (k : ℕ) in atTop, ∃ p q, Nat.Prime p ∧ Nat.Prime q ∧ 2 < p ∧ p < q ∧ Erdos470.PrimitiveWeird (2 ^ k * p * q)
+'Erdos470.primitiveWeird_all_exponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos470.melfi_conjecture_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos470.erdos_470.parts.ii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos470.primitiveWeird_family' depends on axioms: [propext, Classical.choice, Quot.sound]

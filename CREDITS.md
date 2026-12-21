@@ -1,0 +1,27 @@
+# Credits and acknowledgements
+
+## Authorship and AI disclosure
+
+[@damred](https://github.com/damred) initiated the project, selected the problem, directed the research, identified relevant developments, challenged intermediate results and oversaw the project through completion.
+
+The proof was AI-generated under human direction. OpenAI’s ChatGPT and Codex carried out much of the mathematical research, developed the argument, wrote and debugged the Lean formalization, and ran the verification checks. This work included extending the construction to every sufficiently large exponent.
+
+The complete local proof is available in this repository. Independent mathematical review and formal verification are welcome.
+
+## Mathematical contributions and prior work
+
+- **S. J. Benkoski and Paul Erdős** posed the question of [infinitely many primitive weird numbers](https://www.erdosproblems.com/470) in *On weird and pseudoperfect numbers*, Mathematics of Computation 28 (1974), 617–623.
+- **Giuseppe Melfi** gave a sufficient condition for $2^kpq$ to be primitive weird (Theorem 1) and conjectured that infinitely many such numbers exist (Conjecture 1) in [*On the conditional infiniteness of primitive weird numbers*](https://doi.org/10.1016/j.jnt.2014.07.024), Journal of Number Theory 147 (2015), 508–514. Melfi also cites earlier work on this family by **S. Kravitz** and **S. Pajunen**.
+- **G. Amato, M. F. Hasler, G. Melfi and M. Parton** wrote [*Primitive weird numbers having more than three distinct prime factors*](https://arxiv.org/abs/1803.00324), part of the mathematical background for the divisor argument.
+- **[grp06](https://github.com/grp06/erdos-470/tree/186acdfd54c868f4c3cbc95bb17a0c064a7e538f)** proposed an earlier proof of Erdős 470(ii). The use of quadratic phases on a product grid directly inspired [Erdos470Modes.lean](Erdos470Modes.lean). See [MELFI.md](MELFI.md) for a detailed comparison.
+
+## Formalization dependencies
+
+- **Levent Alpöge and Claude**, together with the maintainers and contributors to [grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact), for the formalized Dirichlet nonvanishing theorem.
+- **Vlado Vojdanovski and contributors** for the formalized twisted prime-sum estimates in [ordinary-chowla](https://github.com/Vlado-V/ordinary-chowla/tree/eb022d3b81880c295389e55757edebb56e03eb8d/Chowla/PrimeTwist).
+- **Rahil Banthia** for [grh-bridge-lean](https://github.com/anotb/grh-bridge-lean), whose analytic lemmas the ordinary-chowla project adapted in [ErdosGRH](https://github.com/Vlado-V/ordinary-chowla/tree/eb022d3b81880c295389e55757edebb56e03eb8d/ErdosGRH).
+- **[Left to Solve](https://lefttosolve.com)** and its contributors, particularly @hyprspacecoyote, @ivillar and @biondadave, for earlier reductions and divisor arguments.
+- **[Google DeepMind Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/470.lean)** for the formal problem statement.
+- The **Lean and Mathlib communities** for the proof assistant and mathematical library.
+
+Additional attribution appears in the source headers and [NOTICE.txt](NOTICE.txt).

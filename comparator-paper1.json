@@ -1,0 +1,24 @@
+{
+  "challenge_module": "Erdos470Paper1Challenge",
+  "solution_module": "Erdos470Paper1Answer",
+  "theorem_names": [
+    "Erdos470.PaperI.pair_count",
+    "Erdos470.PaperI.counting_order",
+    "Erdos470.PaperI.erdos_470_ii",
+    "Erdos470.PaperI.melfi_1",
+    "Erdos470.PaperI.local_mean_square",
+    "Erdos470.PaperI.cluster_lower",
+    "Erdos470.PaperI.critical_upper",
+    "Erdos470.PaperI.concentration_iff",
+    "Erdos470.PaperI.interval_bound",
+    "Erdos470.PaperI.concentration_profile",
+    "Erdos470.PaperI.no_limit",
+    "Erdos470.PaperI.melfi_2"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

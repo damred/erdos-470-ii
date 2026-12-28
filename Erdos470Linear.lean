@@ -3,7 +3,7 @@ Erdős 470(ii). The linear estimate by shifts of moving divisor counts.
 SPDX-License-Identifier: Apache-2.0
 
 Linear.distribution proves cancellation after subtracting the mean for
-each divisor d ≤ h * 2^(n^10/32). Linear.typeI restores the mean using
+each divisor d ≤ h * 2^(2^59*n). Linear.typeI restores the mean using
 the same Gowers energy hypothesis as the bilinear estimate.
 -/
 module
@@ -540,18 +540,13 @@ namespace Local470.Linear
 open Finset Wide470 Smooth Bilinear
 
 /-- An admissible gain growing as a fixed power of X. -/
-def gain (n : ℕ) := 2^(n^10/32)
+def gain (n : ℕ) := 2^(2^59*n)
 noncomputable def level (n : ℕ) := side n * gain n
 noncomputable def L (n : ℕ) := (k n:ℝ)+4
 
-lemma admissible {n : ℕ} (a : 5≤n) :
+lemma admissible {n : ℕ} (_a : 5≤n) :
     0<gain n ∧ gain n^13≤side n ∧ side n*gain n^19 ≤ D n ∧ level n ≤ 2^(k n+2) := by
   have bounds := third_bounds n
-  have large : 25*n ≤ n^10 := by
-    have q : n^3 ≤ n^10 := Nat.pow_le_pow_right (by omega) (by decide)
-    apply le_trans _ q
-    rw [pow_succ n 2]
-    exact Nat.mul_le_mul_right n (Nat.pow_le_pow_left a 2)
   refine ⟨by unfold gain; positivity,?_,?_,?_⟩
   · unfold gain side Fold470.H m
     rw [← pow_mul]

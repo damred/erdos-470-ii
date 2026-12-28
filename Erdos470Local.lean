@@ -992,66 +992,88 @@ theorem cost {k S u h : ℕ} (a : Setting S u h) (e : S+1=2^(k+1))
   · exact (mul_le_mul_of_nonneg_right (by exact_mod_cast left) (sq_nonneg _)).trans (charge l1 r1)
   exact (mul_le_mul_of_nonneg_right (by exact_mod_cast right) (sq_nonneg _)).trans (charge l2 r2)
 
-/-! ## Covering the exponents by overlapping intervals
+/-! ## Selecting failures of the quantitative bound
 
-At each scale choose a counterexample if one exists. All estimates below
-use only the two bounds in `k_bounds`. Success at the chosen exponent
-therefore rules out every counterexample in the interval. -/
+The range contains the original linear block and reaches 6 n^10 for large n.
+Selecting a failure throughout this larger range lets the concentration
+argument use arbitrarily small fixed ratios of n to the exponent. -/
 
-def Miss (n j : ℕ) : Prop := 3*n^10 ≤ j ∧ j ≤ 6*n^10 ∧ Sparse j
+/-- The target variance at exponent j and translate parameter n. -/
+def AtScale (j n : ℕ) : Prop :=
+  let h := H (j/3+n)
+  let d := radius (U j (j/3+n)) h
+  corr (2*(S₀ j+1)) d h ≤ (1/2^30:ℝ)*(d:ℝ)*(h:ℝ)^2
 
+def Miss (n j : ℕ) : Prop :=
+  3*2^64*n ≤ j ∧ j ≤ max (6*2^64*n) (6*n^10) ∧ (Sparse j ∨ ¬AtScale j n)
+
+/-- At the manuscript's scales we need a vanishing coefficient. Use X/h
+directly here, so the statement is independent of the matching construction. -/
+def DecayingAtScale (j n : ℕ) : Prop :=
+  let x := 2^(j+2)
+  let h := H (j/3+n)
+  let d := x / h
+  corr x d h ≤ (100000044/(n:ℝ)^7)*(d:ℝ)*(h:ℝ)^2
+
+def DecayMiss (n j : ℕ) : Prop :=
+  3*2^64*n ≤ j ∧ 3*n^10 ≤ j ∧ j ≤ 6*n^10 ∧ ¬DecayingAtScale j n
+
+/- Prioritize the original failures. Once those have been excluded, the
+same analytic estimates test a failure of the stronger polynomial bound. -/
 open scoped Classical in
 noncomputable def k (n : ℕ) :=
-  if h : ∃ j, Miss n j then Classical.choose h else 3*n^10
+  if h : ∃ j, Miss n j then Classical.choose h
+  else if g : ∃ j, DecayMiss n j then Classical.choose g
+  else 3*2^64*n
 
-lemma k_bounds (n : ℕ) : 3*n^10 ≤ k n ∧ k n ≤ 6*n^10 := by
+lemma k_bounds (n : ℕ) : 3*2^64*n ≤ k n ∧ k n ≤ max (6*2^64*n) (6*n^10) := by
   unfold k
   split
   · next h =>
       obtain ⟨hl,hu,_⟩ := Classical.choose_spec h
       exact ⟨hl,hu⟩
+  split
+  · next g =>
+      obtain ⟨hl,_,hu,_⟩ := Classical.choose_spec g
+      exact ⟨hl,hu.trans (le_max_right _ _)⟩
   · omega
 
-lemma no_miss {n : ℕ} (ok : ¬Sparse (k n)) : ¬∃ j, Miss n j := by
+lemma polynomial_cap {n : ℕ} (a : 1000 ≤ n) : k n ≤ 6*n^10 := by
+  have b : 2^64 ≤ n^9 := (by decide : 2^64 ≤ (1000:ℕ)^9).trans (Nat.pow_le_pow_left a 9)
+  apply (k_bounds n).2.trans
+  apply max_le _ le_rfl
+  rw [pow_succ n 9,mul_assoc]
+  exact Nat.mul_le_mul_left 6 (Nat.mul_le_mul_right _ b)
+
+lemma no_miss {n : ℕ} (ok : ¬(Sparse (k n) ∨ ¬AtScale (k n) n)) :
+    ¬∃ j, Miss n j := by
   intro h
   apply ok
   rw [k,dite_eq_left h]
   exact (Classical.choose_spec h).2.2
 
-lemma overlap {n : ℕ} (a : 20 ≤ n) : 3*(n+1)^10 ≤ 6*n^10 := by
-  have t := Nat.pow_le_pow_left (show 20*(n+1) ≤ 21*n by omega) 10
-  rw [mul_pow,mul_pow] at t
-  norm_num at t
-  omega
+lemma no_decay_miss {n : ℕ} (ok : ¬(Sparse (k n) ∨ ¬AtScale (k n) n))
+    (small : 3*n^10 ≤ k n → DecayingAtScale (k n) n) :
+    ¬∃ j, DecayMiss n j := by
+  intro g
+  rw [k,dite_eq_right (no_miss ok),dite_eq_left g] at small
+  obtain ⟨_,lo,_,fail⟩ := Classical.choose_spec g
+  exact fail (small lo)
 
-lemma cover {N j : ℕ} (a : 20 ≤ N) (b : 3*N^10 ≤ j) :
-    ∃ n ≥ N, 3*n^10 ≤ j ∧ j ≤ 6*n^10 := by
-  let n := Nat.findGreatest (fun i => 3*i^10 ≤ j) j
-  have low : N ≤ j := by have := Nat.le_self_pow (by decide : 10 ≠ 0) N; omega
-  have hn : N ≤ n := Nat.le_findGreatest (P := fun i => 3*i^10 ≤ j) low b
-  have h : 3*n^10 ≤ j := Nat.findGreatest_spec (P := fun i => 3*i^10 ≤ j) low b
-  refine ⟨n,hn,h,?_⟩
-  have t := overlap (a.trans hn)
-  by_contra! bad
-  have next_le : n+1 ≤ j := by have := Nat.le_self_pow (by decide : 10 ≠ 0) n; omega
-  have impossible : n+1 ≤ n :=
-    Nat.le_findGreatest (P := fun i => 3*i^10 ≤ j) next_le (by omega)
-  omega
-
-theorem all_of_selected (h : ∀ᶠ n in atTop, ¬Sparse (k n)) :
+theorem all_of_selected (h : ∀ᶠ n in atTop, ¬(Sparse (k n) ∨ ¬AtScale (k n) n)) :
     ∀ᶠ j in atTop, ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ 2 < p ∧ p < q ∧
       Erdos470.PrimitiveWeird (2^j*p*q) := by
   obtain ⟨N,hN⟩ := eventually_atTop.1 h
-  filter_upwards [eventually_ge_atTop (3*(max N 20)^10)] with j hj
-  obtain ⟨n,hn,lo,hi⟩ := cover (le_max_right N 20) hj
+  filter_upwards [eventually_ge_atTop (6*2^64*(N+1))] with j hj
   by_contra miss
-  exact no_miss (hN n ((le_max_left N 20).trans hn)) ⟨j,lo,hi,miss⟩
+  let n := j / (3*2^64)
+  exact no_miss (hN n (by unfold n; omega)) ⟨j,by unfold n; omega,by unfold n; omega,.inl miss⟩
 
 /-- The residual exponent is 0, 1 or 2. -/
 noncomputable def third (n : ℕ) := k n / 3
 
 lemma third_bounds (n : ℕ) :
-    n^10 ≤ third n ∧ 3*third n ≤ k n ∧ k n ≤ 3*third n+2 := by
+    2^64*n ≤ third n ∧ 3*third n ≤ k n ∧ k n ≤ 3*third n+2 := by
   have := k_bounds n
   unfold third
   omega
@@ -1065,10 +1087,6 @@ lemma setup {n : ℕ} (a : 5≤n) :
     Setting (S₀ (k n)) (U (k n) (m n)) (side n) ∧
     X n=2*(S₀ (k n)+1) ∧ D n=radius (U (k n) (m n)) (side n) := by
   have v : valid (k n) (m n) := by
-    have qa : n^3 ≤ n^10 := Nat.pow_le_pow_right (by omega) (by decide)
-    have qb : 25*n ≤ n^3 := by
-      rw [pow_succ n 2]
-      exact Nat.mul_le_mul_right n (Nat.pow_le_pow_left a 2)
     have := third_bounds n
     unfold valid m
     omega
@@ -1082,15 +1100,16 @@ lemma setup {n : ℕ} (a : 5≤n) :
 /-- The local variance estimate used by the all-exponents argument.
 The unnormalised tent uses no divisions. -/
 def LocalMeanSquare : Prop :=
-  ∀ ε : ℝ, 0<ε → ∀ᶠ n in atTop,
-    corr (X n) (D n) (side n) ≤ ε*(D n:ℝ)*(side n:ℝ)^2
+  ∀ᶠ n in atTop,
+    corr (X n) (D n) (side n) ≤ (1/2^30:ℝ)*(D n:ℝ)*(side n:ℝ)^2
 
 theorem witness (analytic : LocalMeanSquare) :
-    ∀ᶠ n in atTop, ¬Sparse (k n) := by
-  filter_upwards [eventually_ge_atTop 5,analytic (6000/2^38) (by positivity)] with n a small
+    ∀ᶠ n in atTop, ¬(Sparse (k n) ∨ ¬AtScale (k n) n) := by
+  filter_upwards [eventually_ge_atTop 5,analytic] with n a small
   obtain ⟨g,x,d⟩ := setup a
-  intro miss
   rw [x,d] at small
+  rintro (miss|bad)
+  case inr => exact bad small
   have h := (cost g (S₀_eq _) miss).trans small
   have p : 0 < (U (k n) (m n):ℝ) := by exact_mod_cast (show 0<U (k n) (m n) by have := g.up; omega)
   have q : 0 < (side n:ℝ) := by exact_mod_cast (show 0<side n by have := g.hp; omega)
@@ -1104,8 +1123,7 @@ theorem infinite (analytic : LocalMeanSquare) :
   rw [frequently_atTop]
   intro b
   obtain ⟨n,ok,a⟩ := ((witness analytic).and (eventually_ge_atTop b)).exists
-  have lt : n≤n^10 := Nat.le_self_pow (by decide) _
-  exact ⟨k n,by have := k_bounds n; omega,ok⟩
+  exact ⟨k n,by have := k_bounds n; omega,fun h => ok (.inl h)⟩
 
 end Local470
 

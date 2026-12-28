@@ -504,13 +504,7 @@ lemma large_width : ∀ᶠ n in atTop, (side n:ℝ)*(n:ℝ)^38200 ≤ D n := by
   have z := tendsto_pow_const_div_const_pow_of_one_lt 38200 (show (1:ℝ)<2 by norm_num)
   filter_upwards [z.eventually_lt_const zero_lt_one,eventually_ge_atTop 5] with n small age
   have w : (n:ℝ)^38200 ≤ 2^n := ((div_lt_one (by positivity : 0<(2:ℝ)^n)).mp small).le
-  have exp := Gain.large age
-  have l : side n*2^n ≤ D n := by
-    have := third_bounds n
-    rw [Gain.exact_D age]
-    unfold side Fold470.H m
-    rw [← pow_add]
-    exact Nat.pow_le_pow_right (by decide) (by omega)
+  have l : side n*2^n ≤ D n := by rw [mul_comm]; exact Gain.width_gap age
   exact (mul_le_mul_of_nonneg_left w (Nat.cast_nonneg _)).trans (by exact_mod_cast l)
 
 lemma smoothed_mass {n : ℕ} (a : 5≤n) (sz : (side n:ℝ)*(n:ℝ)^38200≤D n)

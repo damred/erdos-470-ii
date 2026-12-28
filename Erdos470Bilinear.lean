@@ -593,11 +593,6 @@ lemma boundary_small {n : ℕ} (a : 5≤n) :
     2*(side n:ℝ)*amplitude n ≤ (D n:ℝ)/2^30 := by
   have bounds := third_bounds n
   let t := third n/2
-  have large : 25*n ≤ n^10 := by
-    have q : n^3 ≤ n^10 := Nat.pow_le_pow_right (by omega) (by decide)
-    apply le_trans _ q
-    rw [pow_succ n 2]
-    exact Nat.mul_le_mul_right n (Nat.pow_le_pow_left a 2)
   have ex : 35+t+2*m n≤k n+2 := by unfold m t; omega
   have low : t<2^t := Nat.lt_two_pow_self
   have amp : 2*(k n+3+1) ≤ 2^4 * 2^t := by

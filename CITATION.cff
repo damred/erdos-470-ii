@@ -1,12 +1,12 @@
 cff-version: 1.2.0
 message: "If you use this result or its formalization, please cite it as below."
-title: "Primitive weird numbers for every sufficiently large exponent"
+title: "Infinitude and sharp concentration of primitive weird numbers"
 type: software
 authors:
   - family-names: Reda
     given-names: Damian
 repository-code: "https://github.com/damred/erdos-470-ii"
-url: "https://github.com/damred/erdos-470-ii/tree/palomar"
+url: "https://github.com/damred/erdos-470-ii"
 license: Apache-2.0
 keywords:
   - number theory

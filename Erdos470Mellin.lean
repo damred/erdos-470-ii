@@ -68,11 +68,7 @@ lemma hbig {j : ℕ} (small : j≤2000) : scale n^j ≤ side n := by
 lemma dbig {j : ℕ} (small : j≤2000) : scale n^j*side n ≤ D n := by
   apply (mul_le_mul_of_nonneg_right ((pow_le_pow_right₀ u.one small).trans u.slack)
     (Nat.cast_nonneg (side n))).trans
-  exact_mod_cast (show 2^n*side n≤D n by
-    have sz := Gain.large u.a
-    have := third_bounds n
-    rw [exact_D u.a,side,Fold470.H,m,← pow_add]
-    exact Nat.pow_le_pow_right (by decide) (by omega))
+  exact_mod_cast Gain.width_gap u.a
 lemma size : amplitude n ≤ scale n := by
   have := u.toPrepared.frame.size
   change amplitude n ^2 ≤ scale n at this

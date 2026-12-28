@@ -23,18 +23,12 @@ open Smooth Bilinear Sift Filter
 
 noncomputable def y (n : ℕ) := 2^(third n-4*n)
 noncomputable def Y (n : ℕ) := 2^(third n+2*n)
-def b (n : ℕ) := n^10/32
+noncomputable def b (n : ℕ) := third n / 32
 noncomputable def P (n : ℕ) := (n:ℝ)^300
 noncomputable def Q (n : ℕ) := (n:ℝ)^40
 
-lemma large {n : ℕ} (a : 5≤n) : 100*n ≤ n^10 := by
-  apply le_trans _ (Nat.pow_le_pow_right (by omega : 0<n) (by decide : 4≤10))
-  rw [pow_succ n 3]
-  exact Nat.mul_le_mul_right _ ((by decide : 100≤5^3).trans (Nat.pow_le_pow_left a 3))
-
 /-- Keep the full exponent in the width, including its residue modulo three. -/
-lemma exact_D {n : ℕ} (a : 5≤n) : D n = 2^(k n+2-(third n+n)) := by
-  have l := large a
+lemma exact_D {n : ℕ} (_a : 5≤n) : D n = 2^(k n+2-(third n+n)) := by
   have := third_bounds n
   unfold D X side Fold470.H m
   have e : 2^(k n+2) = 2^(k n+2-(third n+n)) * (2:ℕ)^(third n+n) := by
@@ -42,14 +36,19 @@ lemma exact_D {n : ℕ} (a : 5≤n) : D n = 2^(k n+2-(third n+n)) := by
   rw [e]
   exact Nat.mul_div_cancel _ (by positivity)
 
-lemma span {n : ℕ} (a : 5≤n) : Y n = y n * 2^(6*n) := by
-  have l := large a
+/-- Exponential separation between the two lengths, uniformly throughout
+the linear block. This is the width estimate used in both analytic routes. -/
+lemma width_gap {n : ℕ} (a : 5≤n) : 2^n*side n ≤ D n := by
+  have := third_bounds n
+  rw [exact_D a,side,Fold470.H,m,← pow_add]
+  exact Nat.pow_le_pow_right (by decide) (by omega)
+
+lemma span {n : ℕ} (_a : 5≤n) : Y n = y n * 2^(6*n) := by
   have := third_bounds n
   unfold Y y
   rw [← pow_add,show third n-4*n+6*n=third n+2*n by omega]
 
 lemma room {n : ℕ} (a : 5≤n) : Y n*y n*Y n ≤ X n-2*D n := by
-  have l := large a
   have := third_bounds n
   have d : 2*D n ≤ 2^(k n) := by
     rw [exact_D a,mul_comm,← pow_succ]
@@ -65,7 +64,6 @@ lemma room {n : ℕ} (a : 5≤n) : Y n*y n*Y n ≤ X n-2*D n := by
 lemma places {n : ℕ} (a : 5≤n) :
     1≤y n ∧ y n<Y n ∧ Y n ≤ Linear.level n ∧
     8≤b n ∧ (8^b n)^4≤y n ∧ (8^b n)^4*Y n≤D n := by
-  have l := large a
   have := third_bounds n
   have p : 0<y n := by unfold y; positivity
   have lt : y n < Y n := by
@@ -83,25 +81,54 @@ lemma places {n : ℕ} (a : 5≤n) :
   rw [show (8:ℕ)=2^3 by decide,← pow_mul,← pow_mul,← pow_add]
   exact Nat.pow_le_pow_right (by decide) (by omega)
 
-lemma sparse {n : ℕ} (a : 5≤n) :
-    ((thin n (y n) (Y n)).card:ℝ) ≤ 100000000*(D n:ℝ)/(n:ℝ)^19 := by
+/-- Keep the dependence on b until the range of exponents is known. -/
+lemma sparse_of_depth {n : ℕ} (a : 5≤n) {c : ℝ}
+    (depth : 224 * 6 * 3456 * (n:ℝ) ≤ c * b n) :
+    Real.log (X n)*((thin n (y n) (Y n)).card:ℝ) ≤ c * D n := by
   obtain ⟨p,l,_,enough,lower,len⟩ := places a
   have fit : Y n ≤ X n-2*D n :=
     (Nat.le_mul_of_pos_left _ (Nat.mul_pos (p.trans l.le) p)).trans (room a)
   have f := (Nat.le_self_pow (by decide : 4≠0) ((8:ℕ)^b n)).trans lower
   rw [span a] at fit len ⊢
-  apply (Rough.thin_bound a enough f lower (6*n) fit len).trans
-  have z : (n:ℝ)^10 ≤ 64*(b n:ℝ) := by
-    have := large a
-    exact_mod_cast (show n^10 ≤ 64*b n by unfold b; omega)
-  have np : 0<(n:ℝ) := by exact_mod_cast (show 0<n by omega)
-  have bp : 0<(b n:ℝ) := by exact_mod_cast (show 0<b n by omega)
+  have bound : Real.log (X n) ≤ 224*(b n:ℝ) := by
+    unfold X
+    push_cast
+    rw [Real.log_pow]
+    have l2 : Real.log 2 ≤ 1 := by
+      linarith [Real.log_le_sub_one_of_pos (by norm_num : (0:ℝ)<2)]
+    apply (mul_le_of_le_one_right (Nat.cast_nonneg _) l2).trans
+    exact_mod_cast (show k n+2 ≤ 224*b n by have := third_bounds n; unfold b; omega)
+  have bp : (0:ℝ) < b n := by exact_mod_cast (show 0 < b n by omega)
+  apply (mul_le_mul bound (Rough.thin_bound a enough f lower (6*n) fit len)
+    (Nat.cast_nonneg _) (by positivity)).trans
   push_cast
-  apply le_trans (b:=6*(n:ℝ)*(3456*D n/((n:ℝ)^10/64)^2))
-  · have g : (n:ℝ)^10/64 ≤ b n := by linarith
-    gcongr
   field_simp
-  linarith only [Nat.cast_nonneg (α:=ℝ) (D n)]
+  linarith only [mul_le_mul_of_nonneg_right depth (Nat.cast_nonneg (α:=ℝ) (D n))]
+
+/-- On the full range the weighted exceptional set costs a small fixed fraction. -/
+lemma sparse {n : ℕ} (a : 5≤n) :
+    Real.log (X n)*((thin n (y n) (Y n)).card:ℝ) ≤ (D n:ℝ)/2^34 := by
+  rw [show (D n:ℝ)/2^34 = (1/2^34:ℝ)*D n by ring]
+  apply sparse_of_depth a
+  have low : 2^59*(n:ℝ) ≤ b n := by
+    exact_mod_cast (show 2^59*n ≤ b n by have := third_bounds n; unfold b; omega)
+  linarith only [low, Nat.cast_nonneg (α:=ℝ) n]
+
+/-- On the polynomial block b ≥ n^10/64, so the exceptional contribution
+also tends to zero. Retain the coefficient used in the original reduction. -/
+lemma sparse_decay {n : ℕ} (a : 5≤n) (lo : 3*n^10 ≤ k n) :
+    Real.log (X n)*((thin n (y n) (Y n)).card:ℝ) ≤
+      (100000000/(n:ℝ)^7) * D n := by
+  apply sparse_of_depth a
+  have large : 5 ≤ (n:ℝ) := by exact_mod_cast a
+  have np : 0 < (n:ℝ) := by linarith
+  have low : (n:ℝ)^10 ≤ 64*b n := by
+    have := third_bounds n
+    exact_mod_cast (show n^10 ≤ 64*b n by unfold b; omega)
+  have grow := mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by norm_num) large 2)
+    (show 0 ≤ (n:ℝ)^8 by positivity)
+  field_simp
+  linarith only [low,grow,show 0 ≤ (n:ℝ)^8 by positivity]
 
 end Local470.Gain
 
@@ -118,7 +145,7 @@ lemma exponents {n : ℕ} (a : 1000≤n) :
   have p : (1:ℝ)≤n := by linarith
   have big := one_le_pow₀ (n:=10) p
   have t := mul_le_mul_of_nonneg_left l (by positivity : 0≤(n:ℝ)^10)
-  have cap : (k n:ℝ) ≤ 6*(n:ℝ)^10 := by exact_mod_cast (k_bounds n).2
+  have cap : (k n:ℝ) ≤ 6*(n:ℝ)^10 := by exact_mod_cast polynomial_cap a
   have size : 12*(n:ℝ)^10+12≤(n:ℝ)^11 := by rw [pow_succ _ 10]; linarith
   have amp : amplitude n ≤ (n:ℝ)^11 := by unfold amplitude; push_cast; linarith
   have cost : loss n ≤ (n:ℝ)^24 := by
@@ -224,7 +251,6 @@ lemma pay_mean : Q n^8≤P n^5 := by
   exact pow_le_pow_right₀ u.one (by decide)
 
 lemma q_gain : Q n ≤ Linear.gain n := by
-  have s := large u.a
   have g : (2:ℝ)^n ≤ Linear.gain n := by
     unfold Linear.gain
     push_cast
@@ -253,13 +279,7 @@ lemma cutoff : 2*P n*(side n:ℝ) ≤ Y n := by
   exact mul_le_mul_of_nonneg_right (u.bound (by decide : 300≤600)) (Nat.cast_nonneg _)
 
 lemma square : P n^2*(2*X n) ≤ (D n:ℝ)^2 := by
-  have l := large u.a
-  have := third_bounds n
-  have h : 2^n*side n ≤ D n := by
-    rw [exact_D u.a]
-    unfold side Fold470.H m
-    rw [← pow_add]
-    exact Nat.pow_le_pow_right (by decide) (by omega)
+  have h := width_gap u.a
   have g : 2*P n^2≤(2:ℝ)^n := by
     unfold P
     rw [← pow_mul]
@@ -320,18 +340,16 @@ lemma sieve : sieveCost n (Q n) ≤ 27*D n*(n:ℝ)^22/Q n := by
   exact (add_le_add small (mul_le_mul_of_nonneg_left big (by norm_num :
     (0:ℝ)≤2))).trans_eq (by ring)
 
-lemma combined :
+lemma combined_of_sparse {C : ℝ}
+    (exceptional : Real.log (X n)*((thin n (y n) (Y n)).card:ℝ) ≤ C) :
     Real.log (X n)*(sieveCost n (Q n)+((thin n (y n) (Y n)).card:ℝ))+edgeCost n ≤
-      100000033*D n/(n:ℝ)^7 := by
+      C + 33*D n/(n:ℝ)^7 := by
   obtain ⟨_,_,_,_,p,l⟩ := exponents u.age
   have n0 := u.np
-  have h : (n:ℝ)^18 ≤ (n:ℝ)^19 := pow_le_pow_right₀ u.one (by decide)
   have sp : sieveCost n (Q n) ≤ 27*D n/(n:ℝ)^18 := by
     apply u.sieve.trans_eq
     unfold Q
     field_simp
-  have s := (sparse u.a).trans (div_le_div_of_nonneg_left (by positivity)
-    (by positivity) h)
   have u1 : edgeCost n ≤ 6*D n/(n:ℝ)^7 := by
     apply u.edge.trans
     unfold Q
@@ -339,10 +357,16 @@ lemma combined :
       _ = 6*D n/(n:ℝ)^29 := by field_simp
       _ ≤ _ := div_le_div_of_nonneg_left (by positivity) (by positivity)
         (pow_le_pow_right₀ u.one (by decide))
-  apply (add_le_add ((mul_le_mul_of_nonneg_left (add_le_add sp s) p).trans
-    (mul_le_mul_of_nonneg_right l (by positivity))) u1).trans_eq
+  rw [mul_add]
+  have t := (mul_le_mul_of_nonneg_left sp p).trans (mul_le_mul_of_nonneg_right l (by positivity))
+  apply (add_le_add (add_le_add t exceptional) u1).trans_eq
   field_simp
   ring
+
+lemma combined :
+    Real.log (X n)*(sieveCost n (Q n)+((thin n (y n) (Y n)).card:ℝ))+edgeCost n ≤
+      (D n:ℝ)/2^34 + 33*D n/(n:ℝ)^7 :=
+  u.combined_of_sparse (sparse u.a)
 
 end Local470.Gain.Ready
 
@@ -374,7 +398,7 @@ lemma mean_bound {n : ℕ} (u : Ready n) (input : ThirdEnergy n (P n)) :
 
 /-- No independent bound on the weighted prime sum is assumed here. -/
 theorem prime_from_energy : ∀ᶠ n in atTop, ThirdEnergy n (P n) →
-    primeSum n ≤ 100000033*D n/(n:ℝ)^7 := by
+    primeSum n ≤ (D n:ℝ)/2^34 + 33*D n/(n:ℝ)^7 := by
   filter_upwards [prime_upper,eventually_ready] with n h u
   intro input
   obtain ⟨yp,yy,yl,_⟩ := places u.a
@@ -383,7 +407,7 @@ theorem prime_from_energy : ∀ᶠ n in atTop, ThirdEnergy n (P n) →
 
 theorem variance_from_energy : ∀ᶠ n in atTop, ThirdEnergy n (P n) →
     corr (X n) (D n) (side n) ≤
-      (100000044/(n:ℝ)^7)*(D n:ℝ)*(side n:ℝ)^2 := by
+      ((1/2^34:ℝ)+44/(n:ℝ)^7)*(D n:ℝ)*(side n:ℝ)^2 := by
   filter_upwards [prime_from_energy,eventually_ready] with n prime u
   intro input
   have lo := (abs_le.mp (mean_bound u input)).1
@@ -391,20 +415,18 @@ theorem variance_from_energy : ∀ᶠ n in atTop, ThirdEnergy n (P n) →
   rw [← div_le_iff₀ (by positivity : 0<(side n:ℝ)^2),← weighted_identity]
   exact (sub_le_sub (prime input) lo).trans_eq (by ring)
 
-lemma coefficient_small {ε : ℝ} (ep : 0<ε) :
-    ∀ᶠ n : ℕ in atTop, 100000044/(n:ℝ)^7 ≤ ε := by
-  obtain ⟨m,hm⟩ := exists_nat_gt (100000044/ε)
-  filter_upwards [eventually_ge_atTop (m+1)] with n hn
-  have g : (m:ℝ)<n := by exact_mod_cast (show m<n by omega)
-  have p : 1≤(n:ℝ) := by exact_mod_cast (show 1≤n by omega)
-  have q : 0<(n:ℝ)^7 := pow_pos (zero_lt_one.trans_le p) _
-  rw [div_le_iff₀ q,mul_comm,← div_le_iff₀ ep]
-  exact (hm.trans g).le.trans (le_self_pow₀ p (by decide))
+lemma coefficient_small :
+    ∀ᶠ n : ℕ in atTop, (1/2^34:ℝ)+44/(n:ℝ)^7 ≤ 1/2^30 := by
+  filter_upwards [eventually_ge_atTop (2^40)] with n hn
+  have l : (2:ℝ)^40 ≤ n := by exact_mod_cast hn
+  have p : 1 ≤ (n:ℝ) := by linarith
+  have h : (2:ℝ)^40 ≤ (n:ℝ)^7 := l.trans (le_self_pow₀ p (by decide))
+  exact (add_le_add le_rfl (div_le_div_of_nonneg_left (by norm_num : (0:ℝ) ≤ 44)
+    (by positivity) h)).trans (by norm_num)
 
 theorem local_mean_square (energy : ∀ᶠ n in atTop, ThirdEnergy n (P n)) :
     LocalMeanSquare := by
-  intro ε ep
-  filter_upwards [variance_from_energy,energy,coefficient_small ep] with n h input small
+  filter_upwards [variance_from_energy,energy,coefficient_small] with n h input small
   exact (h input).trans (mul_le_mul_of_nonneg_right
     (mul_le_mul_of_nonneg_right small (Nat.cast_nonneg _)) (sq_nonneg _))
 
@@ -414,7 +436,7 @@ theorem infinite (energy : ∃ᶠ n in atTop, ThirdEnergy n (P n)) :
     Set.Infinite {n : ℕ | Erdos470.PrimitiveWeird n} := by
   apply infinite_of_frequent_small
   apply (energy.and_eventually (variance_from_energy.and
-    ((coefficient_small (by norm_num : (0:ℝ)<6000/2^38)).and
+    (coefficient_small.and
       (eventually_ge_atTop 5)))).mono
   rintro n ⟨input,h,small,a⟩
   have dp : 0<(D n:ℝ) := by exact_mod_cast (Mean.scale_basic a).1

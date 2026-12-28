@@ -433,7 +433,6 @@ lemma layout {r : ℕ} (y : Y n≤2*2^r) (bound : (2^r)^2≤2*X n) :
   let B := (D n:ℝ)/M
   have mp : 0<(M:ℝ) := by unfold M; positivity
   have hp := u.hp
-  have large := Gain.large u.toReady.a
   have lo : H*2^n ≤ 2*M := by
     unfold Y at y
     unfold H side Fold470.H m
@@ -631,9 +630,10 @@ lemma mean_bound {n : ℕ} (u : Prepared n) (input : QuadraticInput n) :
   rw [sub_zero,sub_zero] at z
   exact (z.trans (add_le_add two one)).trans_eq (by ring)
 
-theorem prime {n : ℕ} (u : Prepared n) (c : QuadraticInput n)
-    (bl : Cut.Blocks n (Y n) ((D n:ℝ)/Q n)) :
-    primeSum n ≤ 100000033*D n/(n:ℝ)^7 := by
+theorem prime_of_sparse {n : ℕ} (u : Prepared n) (c : QuadraticInput n)
+    (bl : Cut.Blocks n (Y n) ((D n:ℝ)/Q n)) {C : ℝ}
+    (exceptional : Real.log (X n)*((thin n (y n) (Y n)).card:ℝ) ≤ C) :
+    primeSum n ≤ C + 33*D n/(n:ℝ)^7 := by
   have a := u.toReady.a
   have yp := places a
   obtain ⟨pos,yy,yl,_⟩ := yp
@@ -655,12 +655,17 @@ theorem prime {n : ℕ} (u : Prepared n) (c : QuadraticInput n)
   have lower := (Nat.le_mul_of_pos_left (Y n) (Nat.mul_pos (show 0<Y n by omega) pos)).trans room
   have raw := remove_composites a yy lower
   rw [split_sum a pos cut room] at raw
-  apply le_trans _ u.toReady.combined
+  apply le_trans _ (u.toReady.combined_of_sparse exceptional)
   apply (restore a).trans
   apply add_le_add _ le_rfl
   apply mul_le_mul_of_nonneg_left _ (exponents u.age).2.2.2.2.1
   unfold sieveCost
   linarith only [raw,bd,lo,(abs_le.mp bulk).2]
+
+theorem prime {n : ℕ} (u : Prepared n) (c : QuadraticInput n)
+    (bl : Cut.Blocks n (Y n) ((D n:ℝ)/Q n)) :
+    primeSum n ≤ (D n:ℝ)/2^34 + 33*D n/(n:ℝ)^7 :=
+  prime_of_sparse u c bl (sparse u.toReady.a)
 
 end Local470.Mode
 
@@ -671,7 +676,7 @@ open Smooth Gain Filter
 
 theorem variance : ∀ᶠ n in atTop, QuadraticInput n →
     Local470.corr (X n) (D n) (side n) ≤
-      (100000044/(n:ℝ)^7)*(D n:ℝ)*(side n:ℝ)^2 := by
+      ((1/2^34:ℝ)+44/(n:ℝ)^7)*(D n:ℝ)*(side n:ℝ)^2 := by
   filter_upwards [blocks,eventually_prepared] with n b u
   intro input
   have lo := (abs_le.mp (mean_bound u input)).1
@@ -679,10 +684,22 @@ theorem variance : ∀ᶠ n in atTop, QuadraticInput n →
   rw [← div_le_iff₀ (by positivity : 0<(side n:ℝ)^2),← weighted_identity]
   exact (sub_le_sub (prime u input (b input)) lo).trans_eq (by ring)
 
+/-- The same argument with the sharper sieve estimate on the polynomial block. -/
+theorem variance_decay : ∀ᶠ n in atTop, QuadraticInput n →
+    3*n^10 ≤ k n → DecayingAtScale (k n) n := by
+  filter_upwards [blocks,eventually_prepared] with n b u
+  intro input low
+  have lo := (abs_le.mp (mean_bound u input)).1
+  have hp : (0:ℝ)<side n := by unfold side Fold470.H; positivity
+  change Local470.corr (X n) (D n) (side n) ≤
+    (100000044/(n:ℝ)^7)*(D n:ℝ)*(side n:ℝ)^2
+  rw [← div_le_iff₀ (by positivity : 0<(side n:ℝ)^2),← weighted_identity]
+  have hi := prime_of_sparse u input (b input) (sparse_decay u.toReady.a low)
+  exact (sub_le_sub hi lo).trans_eq (by ring)
+
 theorem local_mean_square (energy : ∀ᶠ n in atTop, QuadraticInput n) :
     LocalMeanSquare := by
-  intro ε ep
-  filter_upwards [variance,energy,coefficient_small ep] with n h input small
+  filter_upwards [variance,energy,coefficient_small] with n h input small
   exact (h input).trans (mul_le_mul_of_nonneg_right
     (mul_le_mul_of_nonneg_right small (Nat.cast_nonneg _)) (sq_nonneg _))
 
@@ -691,7 +708,7 @@ theorem erdos_470_ii (energy : ∃ᶠ n in atTop, QuadraticInput n) :
     Set.Infinite {n : ℕ | Erdos470.PrimitiveWeird n} := by
   apply infinite_of_frequent_small
   apply (energy.and_eventually (variance.and
-    ((coefficient_small (by norm_num : (0:ℝ)<6000/2^38)).and
+    (coefficient_small.and
       (eventually_ge_atTop 5)))).mono
   rintro n ⟨input,h,small,a⟩
   have dp : 0<(D n:ℝ) := by exact_mod_cast (Mean.scale_basic a).1

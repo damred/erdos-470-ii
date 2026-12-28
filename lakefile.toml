@@ -1,6 +1,6 @@
 name = "Erdos470Palomar"
 version = "0.1.0"
-defaultTargets = ["Erdos470Challenge", "Erdos470Answer"]
+defaultTargets = ["Erdos470Paper1Challenge", "Erdos470Paper1Answer"]
 
 [[require]]
 name = "mathlib"
@@ -26,26 +26,43 @@ roots = [
   "Erdos470Arcs",
   "Erdos470Bilinear",
   "Erdos470Bounds",
+  "Erdos470Card",
   "Erdos470Character",
+  "Erdos470Clusters",
+  "Erdos470Concentration",
+  "Erdos470Counting",
+  "Erdos470Critical",
   "Erdos470Energy",
   "Erdos470GRH",
+  "Erdos470Growth",
   "Erdos470Linear",
   "Erdos470Local",
+  "Erdos470MeanSquare",
   "Erdos470Melfi",
   "Erdos470Mellin",
   "Erdos470Modes",
+  "Erdos470Pairs",
+  "Erdos470Paper1",
+  "Erdos470Profile",
   "Erdos470Quadratic",
   "Erdos470Quadrature",
+  "Erdos470Quantitative",
+  "Erdos470RelativeGaps",
   "Erdos470Rough",
+  "Erdos470Scales",
   "Erdos470Shifts",
+  "Erdos470ShortIntervals",
   "Erdos470Sieve",
+  "Erdos470Size",
   "Erdos470Smooth",
   "Erdos470Solution",
   "Erdos470Transfer",
+  "Erdos470Upper",
+  "Erdos470Order",
 ]
 
 [[lean_lib]]
-name = "Erdos470Challenge"
+name = "Erdos470Paper1Challenge"
 
 [[lean_lib]]
-name = "Erdos470Answer"
+name = "Erdos470Paper1Answer"

@@ -291,10 +291,10 @@ lemma relative_decay : ∀ᶠ n in atTop, 72*relativeError n ≤ 1/(11/10:ℝ)^n
     (by norm_num : (1:ℝ)<12/11)).const_mul (72*8664*14^4)
   rw [mul_zero] at t
   filter_upwards [t.eventually_lt_const (by norm_num : (0:ℝ)<1),
-    eventually_ge_atTop 4] with n small hn
-  have cast : (4:ℝ)≤n := by exact_mod_cast hn
+    eventually_ge_atTop 1000] with n small hn
+  have cast : (4:ℝ)≤n := by exact_mod_cast (show 4≤n by omega)
   have amp : amplitude n ≤ 14*(n:ℝ)^10 := by
-    have cap : (k n:ℝ) ≤ 6*(n:ℝ)^10 := by exact_mod_cast (k_bounds n).2
+    have cap : (k n:ℝ) ≤ 6*(n:ℝ)^10 := by exact_mod_cast polynomial_cap hn
     have lower : (4:ℝ) ≤ (n:ℝ)^10 :=
       cast.trans (le_self_pow₀ (by linarith) (by decide))
     unfold amplitude
@@ -401,7 +401,6 @@ theorem infinite_of_frequent_small
   intro b
   obtain ⟨n, small, hn⟩ :=
     (often.and_eventually (eventually_ge_atTop (b + 5))).exists
-  have le : n ≤ n^10 := Nat.le_self_pow (by decide) _
   refine ⟨k n, by have := k_bounds n; omega, ?_⟩
   intro miss
   obtain ⟨g, x, d⟩ := setup (n := n) (by omega)

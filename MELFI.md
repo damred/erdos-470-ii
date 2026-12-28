@@ -17,9 +17,17 @@ $$
 
 Thus the set of values is unbounded. This rules out counting the same integer through different representations. Dropping the factorization condition gives part (ii). This is a mathematical implication. In Lean, the part (ii) wrapper uses a separate infinitude argument that only needs the estimates at arbitrarily large scales. Melfi’s wrapper uses the full family theorem.
 
-[Melfi’s Theorem 1 and its application on p. 509](https://libra.unine.ch/server/api/core/bitstreams/9084975d-4950-470b-aa6e-4f3e564c2f4b/content#page=2) give an elementary construction and deduce infinitude under an eventual prime-gap bound $p_{j+1}-p_j < \sqrt{p_j}/10$. Our proof bypasses that bound. The prime-gap bound itself, [Melfi’s Conjecture 2 on relative gaps](https://libra.unine.ch/server/api/core/bitstreams/9084975d-4950-470b-aa6e-4f3e564c2f4b/content#page=6) and the existence of an odd weird number are outside this result.
+[Melfi’s Theorem 1 and its application on p. 509](https://libra.unine.ch/server/api/core/bitstreams/9084975d-4950-470b-aa6e-4f3e564c2f4b/content#page=2) give an elementary construction and deduce infinitude under an eventual prime-gap bound $p_{j+1}-p_j < \sqrt{p_j}/10$. Our proof bypasses that bound. The prime-gap bound itself and the existence of an odd weird number are outside this result.
+
+## Consecutive primitive weird numbers
+
+[Paper I](PAPER1.md) proves [Melfi’s Conjecture 2 on relative gaps](https://libra.unine.ch/server/api/core/bitstreams/9084975d-4950-470b-aa6e-4f3e564c2f4b/content#page=6) as `Erdos470.PaperI.melfi_2` in [the Challenge](Erdos470Paper1Challenge.lean).
+The [proof](Erdos470RelativeGaps.lean) uses two family members in a short interval
+to bound a consecutive gap in the increasing sequence of all primitive weird numbers.
 
 ## Comparison with the grp06 proposal
+
+The comparison below describes the [argument of the first version](https://github.com/damred/erdos-470-ii/tree/046127275d50694f4df2c769db341fce6dc69823). The [quantitative extension](QUANTITATIVE.md) obtains the same order of lower bound as the manuscript for powers of two. It uses $3\cdot 2^{64} n\le k\le 6\cdot 2^{64} n$ and the character estimates from the first version. The general almost-perfect base case remains outside its scope.
 
 This comparison uses [grp06/erdos-470 at 186acdf](https://github.com/grp06/erdos-470/tree/186acdfd54c868f4c3cbc95bb17a0c064a7e538f). Its [README](https://github.com/grp06/erdos-470/blob/186acdfd54c868f4c3cbc95bb17a0c064a7e538f/README.md) describes the manuscript as a proposed proof awaiting independent review. The [written theorem](https://github.com/grp06/erdos-470/blob/186acdfd54c868f4c3cbc95bb17a0c064a7e538f/primitive/primitive.tex#L40-L44) and the [formal theorem](https://github.com/grp06/erdos-470/blob/186acdfd54c868f4c3cbc95bb17a0c064a7e538f/primitive/Geometry.lean) have different scopes.
 

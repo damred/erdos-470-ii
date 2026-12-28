@@ -8,14 +8,21 @@ The proof was AI-generated under human direction. OpenAI’s ChatGPT and Codex c
 
 Codex adapted the [original proof](https://github.com/damred/erdos-470-ii/tree/1412fa1acc0e29f56ecf7f69246d05976f561bd3) to Lean 4.37.0 and reviewed statement alignment and attribution. This review involved the same AI system used in development. [VERIFICATION.md](VERIFICATION.md) distinguishes successful compilation from independent replay.
 
-Anthropic’s Claude traced the memory exhaustion in an earlier replay to dependency lemmas, selected the current dependency revisions, ran the replays of the complete proof and updated the verification record. It changed no Lean source file.
+Anthropic’s Claude traced the memory exhaustion in an earlier replay to dependency lemmas, selected the current dependency revisions, ran the replays of the complete proof and updated the verification record. Claude also wrote [the Challenge](Erdos470Paper1Challenge.lean) and [the Answer](Erdos470Paper1Answer.lean) for Paper I. They restate results of the development and derive them from it.
+
+The results of Paper I on pair counts, counting by size, concentration and consecutive gaps were developed in the same way, with ChatGPT and Codex under the direction of Damian Reda. No independent human review of the proofs is claimed.
 
 ## Mathematical contributions and prior work
 
 - **S. J. Benkoski and Paul Erdős** posed the question of [infinitely many primitive weird numbers](https://www.erdosproblems.com/470) in *On weird and pseudoperfect numbers*, Mathematics of Computation 28 (1974), 617–623.
-- **Giuseppe Melfi** gave a sufficient condition for $2^kpq$ to be primitive weird (Theorem 1) and conjectured that infinitely many such numbers exist (Conjecture 1) in [*On the conditional infiniteness of primitive weird numbers*](https://doi.org/10.1016/j.jnt.2014.07.024), Journal of Number Theory 147 (2015), 508–514. Melfi also cites earlier work on this family by **S. Kravitz** and **S. Pajunen**.
+- **Giuseppe Melfi** gave a sufficient condition for $2^kpq$ to be primitive weird (Theorem 1) and conjectured that infinitely many such numbers exist (Conjecture 1) and that relative gaps between consecutive primitive weird numbers have lower limit zero (Conjecture 2) in [*On the conditional infiniteness of primitive weird numbers*](https://doi.org/10.1016/j.jnt.2014.07.024), Journal of Number Theory 147 (2015), 508–514. Melfi also cites earlier work on this family by **S. Kravitz** and **S. Pajunen**.
 - **G. Amato, M. F. Hasler, G. Melfi and M. Parton** wrote [*Primitive weird numbers having more than three distinct prime factors*](https://arxiv.org/abs/1803.00324), part of the mathematical background for the divisor argument.
 - **[grp06](https://github.com/grp06/erdos-470/tree/186acdfd54c868f4c3cbc95bb17a0c064a7e538f)** proposed an earlier proof of Erdős 470(ii). The use of quadratic phases on a product grid directly inspired [Erdos470Modes.lean](Erdos470Modes.lean). See [MELFI.md](MELFI.md) for a detailed comparison.
+
+- **D. E. Iannucci** studied the family in [*On primitive weird numbers of the form $2^kpq$*](https://arxiv.org/abs/1504.02761) (2015).
+- **grp06** also proposed a lower bound of order $2^k/k$ for the number of pairs and, in [a companion manuscript](https://github.com/grp06/erdos-470/blob/186acdfd54c868f4c3cbc95bb17a0c064a7e538f/prime-ratios/ratios.tex), the two-sided order of the count by size.
+- **[Hiphex](https://github.com/Hiphex/erdos-470-ii/tree/82722df078a8a227656e284a020020550d4c6db6)** gave an independent elementary proof of the lower bounds for the pair count and the count by size, with a Lean formalization, on 26 December 2026. Its [cluster theorem](https://github.com/Hiphex/erdos-470-ii/tree/82722df078a8a227656e284a020020550d4c6db6/clusters) also covers the lower bound above the exponent $7/9$. That code is not used here.
+- **G. Amato, M. F. Hasler, G. Melfi and M. Parton** proved, assuming the Riemann hypothesis, that primitive weird numbers with any prescribed number $r\ge3$ of distinct prime factors exist. Their [Lean formalization](https://palomar-registry.org/entry?id=PALOMAR-2026-12-24-000296&version=1) is independent of this one.
 
 ## Formalization dependencies
 

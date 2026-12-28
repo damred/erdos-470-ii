@@ -8,6 +8,8 @@ The proof was AI-generated under human direction. OpenAI’s ChatGPT and Codex c
 
 Codex adapted the [original proof](https://github.com/damred/erdos-470-ii/tree/1412fa1acc0e29f56ecf7f69246d05976f561bd3) to Lean 4.37.0 and reviewed statement alignment and attribution. This review involved the same AI system used in development. [VERIFICATION.md](VERIFICATION.md) distinguishes successful compilation from independent replay.
 
+Anthropic’s Claude traced the memory exhaustion in an earlier replay to dependency lemmas, selected the current dependency revisions, ran the replays of the complete proof and updated the verification record. It changed no Lean source file.
+
 ## Mathematical contributions and prior work
 
 - **S. J. Benkoski and Paul Erdős** posed the question of [infinitely many primitive weird numbers](https://www.erdosproblems.com/470) in *On weird and pseudoperfect numbers*, Mathematics of Computation 28 (1974), 617–623.
@@ -17,7 +19,7 @@ Codex adapted the [original proof](https://github.com/damred/erdos-470-ii/tree/1
 
 ## Formalization dependencies
 
-- **Levent Alpöge and Claude** for the underlying proof of Dirichlet GRH, and the contributors to [the community edition](https://github.com/leanprover-community/riemann-hypothesis/tree/e4c51f63647fd340b15d335fee469aa5e59cf9f3) for the module-based development used here. The original Lean 4.35.0 proof used [the compact edition](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact).
+- **Levent Alpöge and Claude** for the underlying proof of Dirichlet GRH, and the contributors to [the community edition](https://github.com/leanprover-community/riemann-hypothesis/tree/fc3e15e862ebc60efb51bf7827ec665ae5605edf) for the module-based development used here. The original Lean 4.35.0 proof used [the compact edition](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact).
 - **Vlado Vojdanovski and contributors** for the formalized twisted prime-sum estimates in [ordinary-chowla](https://github.com/Vlado-V/ordinary-chowla/tree/eb022d3b81880c295389e55757edebb56e03eb8d/Chowla/PrimeTwist).
 - **Rahil Banthia** for [grh-bridge-lean](https://github.com/anotb/grh-bridge-lean), whose analytic lemmas the ordinary-chowla project adapted in [ErdosGRH](https://github.com/Vlado-V/ordinary-chowla/tree/eb022d3b81880c295389e55757edebb56e03eb8d/ErdosGRH).
 - **[Left to Solve](https://lefttosolve.com)** and its contributors, particularly @hyprspacecoyote, @ivillar and @biondadave, for earlier reductions and divisor arguments.

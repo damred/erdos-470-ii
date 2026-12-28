@@ -2,7 +2,7 @@
 
 For every sufficiently large integer $k$ there are primes $2<p<q$ for which $2^kpq$ is primitive weird. A number is weird if its proper divisors sum to more than the number but no subset sums to it. A weird number is primitive if none of its proper divisors is weird.
 
-This gives affirmative answers to [Erdős 470(ii)](https://www.erdosproblems.com/470) and [Melfi’s first conjecture](MELFI.md). The Lean 4.37.0 proofs are unconditional.
+This gives affirmative answers to [Erdős 470(ii)](https://www.erdosproblems.com/470) and [Melfi’s first conjecture](MELFI.md). The Lean proofs are unconditional.
 
 ## Formal statements
 
@@ -30,7 +30,7 @@ The divisor construction pairs short intervals so that a prime in each gives a p
 2. Write the selected exponent as $k=3t+r$ with $0\le r\le2$. The new parameters are $X=2^{k+2}$, $h=2^{t+n}$ and $D=X/h$. In [the sieve](Erdos470Energy.lean) the cutoffs $y=2^{t-4n}$ and $Y=2^{t+2n}$ give $YyY=2^{3t}\le 2^k$ for large $n$. The full $k$ is retained in $X$ and $D$. This lets the variance argument handle the two extra residue classes.
 3. [The mean-square estimate](Erdos470Quadratic.lean) and `Local470.witness` rule out failure at the selected exponent for all large $n$. By the definition of the selection, that rules out every failure in each such interval. Since $3(n+1)^{10}\le 6n^{10}$ for $n\ge20$, the intervals cover a tail of the natural numbers. `Local470.all_of_selected` formalizes this last step.
 
-The [character estimates](Erdos470Character.lean) use the [twisted prime-sum theorem](Chowla/PrimeTwist/PrimeSum.lean). [The analytic bridge](Erdos470GRH.lean) connects them to the variance argument. [Erdos470Solution.lean](Erdos470Solution.lean) supplies the nonvanishing input from the [community GRH project](https://github.com/leanprover-community/riemann-hypothesis/blob/e4c51f63647fd340b15d335fee469aa5e59cf9f3/src/Main.lean). No compared theorem takes GRH or a prime-pair hypothesis as an argument.
+The [character estimates](Erdos470Character.lean) use the [twisted prime-sum theorem](Chowla/PrimeTwist/PrimeSum.lean). [The analytic bridge](Erdos470GRH.lean) connects them to the variance argument. [Erdos470Solution.lean](Erdos470Solution.lean) supplies the nonvanishing input from the [community GRH project](https://github.com/leanprover-community/riemann-hypothesis/blob/fc3e15e862ebc60efb51bf7827ec665ae5605edf/src/Main.lean). No compared theorem takes GRH or a prime-pair hypothesis as an argument.
 
 The two infinitude proofs take different routes. [The proof of part (ii)](Erdos470Bounds.lean) uses the estimates at arbitrarily large scales. [The proof of Melfi’s conjecture](Erdos470Melfi.lean) uses the stronger all-exponents theorem and chooses $k$ above any proposed bound.
 
@@ -43,7 +43,7 @@ lake build Erdos470Challenge
 lake build Erdos470Answer
 ```
 
-The Challenge contains three intentional placeholders. The Answer proves all three theorems using only `propext`, `Classical.choice` and `Quot.sound`. Independent replay covered the reduction to Dirichlet nonvanishing. See the [verification guide](VERIFICATION.md) for the scope of the checks and the [formalization metadata](formalization.yaml) for provenance.
+The Challenge contains three intentional placeholders. The Answer proves all three theorems using only `propext`, `Classical.choice` and `Quot.sound`. Lean’s kernel, con-ron and NanoDa each replayed the complete proof, including the community GRH proof. A sandboxed Comparator verdict is pending. See the [verification guide](VERIFICATION.md) for the scope of the checks and the [formalization metadata](formalization.yaml) for provenance.
 
 ## Citation
 
@@ -65,4 +65,4 @@ See [CITATION.cff](CITATION.cff) for citation metadata and [REFERENCES.bib](REFE
 
 ## Authorship and license
 
-**Damian Reda** ([@damred](https://github.com/damred)) directed the work. The proof was **AI-generated under human direction**. See [CREDITS.md](CREDITS.md) for the roles of the maintainer, ChatGPT and Codex and [MELFI.md](MELFI.md) for the comparison with the earlier grp06 proposal. The project is distributed under [Apache-2.0](LICENSE). See [NOTICE.txt](NOTICE.txt) and the [bridge notice](ErdosGRH/NOTICE).
+**Damian Reda** ([@damred](https://github.com/damred)) directed the work. The proof was **AI-generated under human direction**. See [CREDITS.md](CREDITS.md) for the roles of the maintainer, ChatGPT, Codex and Claude and [MELFI.md](MELFI.md) for the comparison with the earlier grp06 proposal. The project is distributed under [Apache-2.0](LICENSE). See [NOTICE.txt](NOTICE.txt) and the [bridge notice](ErdosGRH/NOTICE).

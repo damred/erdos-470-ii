@@ -5,12 +5,12 @@ defaultTargets = ["Erdos470Challenge", "Erdos470Answer"]
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4"
-rev = "b19a33db3379b26e9dd8e640ee93c4f0548fca0a"
+rev = "31ce06eaadf4a200c0e1407c5f10953cf606b8f8"
 
 [[require]]
 name = "GRH"
 git = "https://github.com/leanprover-community/riemann-hypothesis"
-rev = "e4c51f63647fd340b15d335fee469aa5e59cf9f3"
+rev = "fc3e15e862ebc60efb51bf7827ec665ae5605edf"
 
 [[lean_lib]]
 name = "ErdosGRH"

@@ -1,0 +1,117 @@
+% A two-page companion to Primitive-Weird-Numbers.tex. Compile twice with pdfLaTeX.
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs,microtype,tikz}
+\usepackage[hmargin=33mm,top=26mm,bottom=28mm,footskip=26pt]{geometry}
+\usepackage[unicode,hidelinks,
+  pdftitle={Why there are infinitely many primitive weird numbers},
+  pdfsubject={A guide to Erd\H os problem 470(ii)},pdfauthor={Damian Reda}]{hyperref}
+\title{Why there are infinitely many\\primitive weird numbers}
+\author[]{Damian Reda}
+\date{29 December 2026}
+\thanks{ChatGPT and Codex developed the proof and wrote this overview under the author's direction.}
+\pagestyle{plain}
+\linespread{1.06}
+\setlength{\emergencystretch}{1em}
+
+\begin{document}
+\raggedbottom
+\maketitle
+\begin{center}
+  \itshape \href{https://www.erdosproblems.com/470}{A guide to Erd\H os problem 470(ii)}
+\end{center}
+
+\section{A gap in the sums of divisors}
+\noindent
+The proper divisors of $70$ are $1,2,5,7,10,14,35$. They sum to $74$. To make $70$ we must leave out $4$. Only $1$ and $2$ are small enough, and together they fall short.
+\begin{center}
+\medskip\begin{tikzpicture}[x=1.1cm,y=1cm,font=\small]
+  \draw[thin] (-.25,0)--(10.25,0);
+  \foreach \x in {0,1,2,3,5,6,7,8,9,10}{
+    \fill (\x,0) circle (1.8pt);
+    \node[below=2pt] at (\x,0) {$\x$};
+  }
+  \draw[fill=white,semithick] (4,0) circle (2.65pt);
+  \node[below=2pt] at (4,0) {$4$};
+  \node[above=3pt,font=\footnotesize\itshape] at (4,0) {missing};
+  \node[above=3pt,font=\footnotesize] at (1.4,0) {using only $1$ and $2$};
+  \node[above=3pt,font=\footnotesize] at (7.5,0) {using a divisor of at least $5$};
+\end{tikzpicture}\par\medskip
+\end{center}
+An integer is \emph{weird} if its proper divisors add up to more than the integer but no subset adds up to it exactly. A weird number is \emph{primitive} if none of its proper divisors is weird. The number $70=2\cdot 5\cdot 7$ passes both tests. Even its largest proper divisor, $35$, has proper divisors summing to only $13$, and one can check the other six directly.
+
+\href{https://www.renyi.hu/~p_erdos/1974-24.pdf}{Benkoski and Erd\H os} asked whether there are infinitely many such numbers. The answer is yes. For every sufficiently large $k$ we can choose odd primes $p<q$ making $N=2^kpq$ primitive weird. Different exponents give different integers, since exactly $k$ factors of two divide $N$. This proves Melfi's first conjecture that infinitely many primitive weird numbers have the form $2^kpq$.
+
+\subsection*{A larger example}
+Take $k=8$, $p=1009$ and $q=1031$. The divisors of $N$ come in four groups. Multiply each of $1,2,4,\ldots,256$ by $1$, $p$, $q$ or $pq$. The powers of two sum to $511$, so the amount we need to leave out is
+\[
+  E=511(1+p)(1+q)-2N=2672.
+\]
+We subtract $N$ once to exclude $N$ itself and once for the target. No multiple of $pq$ fits. So a sum of $2672$ would have the form $rp+sq+t$ with $r,s$ nonnegative integers and $0\le t\le511$. Here $r+s$ counts units of $p$ or $q$. For instance, $2q$ counts as two units.
+
+\begin{center}
+\medskip\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  \draw[thin] (0,0)--(11.5,0);
+  \draw[line width=1.15pt] (0,0)--(3.2,0) (8.3,0)--(11.5,0);
+  \foreach \x in {3.2,8.3}{\draw (\x,-.085)--(\x,.085);}
+  \draw[fill=white,semithick] (4.312,0) circle (2.65pt);
+  \node[above=3pt] at (4.312,0) {$2672$};
+  \node[below=2pt] at (3.2,0) {$2q+511=2573$};
+  \node[below=2pt] at (8.3,0) {$3p=3027$};
+  \node[above=3pt] at (1.5,0) {$r+s\le2$};
+  \node[above=3pt] at (10,0) {$r+s\ge3$};
+\end{tikzpicture}\par\medskip
+\end{center}
+If $r+s\le2$, the sum is at most $2573$. If $r+s\ge3$, it is at least $3027$. The required $2672$ falls in the gap. This proves weirdness.
+
+\subsection*{Why the number is primitive}
+Divide the sum of all divisors by the number itself. This gives the sum of the divisors' reciprocals, which decreases on passing to a proper divisor. Every proper divisor divides $N/2$, $N/p$ or $N/q$. The respective fractional losses are $1/511$, $1/(p+1)$ and $1/(q+1)$. So $N/q$ retains the largest ratio. Even $N/q$ has divisor sum $511(1+p)<512p=2N/q$. No proper divisor can be weird.
+
+\newpage
+\section{Finding the primes}
+Put $S=2^{k+1}-1$. The primes for $70$ are $2S-1$ and $2S+1$. For even $k\ge2$ the latter is divisible by $3$. So give each prime a window and move the windows together. Here are three positions near our example, with primes in bold.
+\begin{center}
+\small
+\medskip\setlength{\tabcolsep}{4.25pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}c@{\hspace{1.1em}}ccccc@{\hspace{2.1em}}ccccc@{}}
+Pair & \multicolumn{5}{c@{\hspace{2.1em}}}{Left window}
+     & \multicolumn{5}{c@{}}{Right window}\\
+\cmidrule(r{2.1em}){2-6}\cmidrule{7-11}
+1 &      &      & 1008 & \textbf{1009} & 1010 & 1028 & 1029 & 1030 &               &      \\
+2 &      & 1007 & 1008 & \textbf{1009} &      &      & 1029 & 1030 & \textbf{1031} &      \\
+3 & 1006 & 1007 & 1008 &               &      &      &      & 1030 & \textbf{1031} & 1032
+\end{tabular}\par\medskip
+\end{center}
+The first pair fails on the right, the third on the left. The middle pair gives $1009$ and $1031$. The windows overlap, but all six starts are different. Two empty windows can spoil at most two pairs. We never need the two windows to behave independently.
+
+\subsection*{Why a pair must succeed}
+For odd primes $S+1<p<q$ the primitivity argument still works. It suffices to find a gap as on page 1, replacing $2$ by some integer $C\ge0$. We want
+\[
+                 Cq+S<E<(C+1)p,\qquad E=S(p+q+1)-pq .
+\]
+Writing $p=2S-a$ and $q=2S+b$ gives $E-S=S(a-b)+ab$. Choose $C=(a-b)/2+j$ for an integer $j$. The large term $S(a-b)$ cancels, leaving
+\[
+  2(E-S-Cq)=b(a+b-2j)-4jS.
+\]
+To balance these terms, \S3 of the paper places the windows on opposite sides of $2S+j$, at distances close to $\sqrt{2jS+j^2}$. Small shifts then make both gap inequalities hold for every choice of primes in the windows.
+
+Put $X=2^{k+2}$. We use a length $h$ just above the cube root of $X$. Within distance $D=X/h$ of $X$ we obtain at least $cD$ pairs of windows for a fixed $c>0$, with no repeated start.
+
+Compare each prime count with the expected $h/\log X$ by forming the score
+\[
+      \left(\frac{\text{number of primes in the window}}{h/\log X}-1\right)^2 .
+\]
+An empty window scores one. A surplus elsewhere cannot cancel it. The hard estimate, Theorem~2 of the paper, says the average score over full windows tends to zero as $k$ grows. With fewer than $2D$ such windows, eventually fewer than $cD$ are empty. Some pair must therefore succeed.
+
+\section{How tightly can the numbers cluster?}
+Let $P(x)$ count the primitive weird numbers $2^kpq\le x$ with $k\ge1$ and odd primes $p<q$. The primes move in opposite directions, so their displacements largely cancel in the product. Many examples cluster just below $16\cdot8^k$.
+
+Can an interval $(x-x^\theta,x]$ contain a fixed positive fraction of $P(x)$ for arbitrarily large $x$? The answer is yes precisely when $\theta>7/9$. At equality the fraction tends to zero. This requires an upper bound covering even the pairs outside our construction.
+
+Take $\theta=4/5$. For arbitrarily large $x$ the interval then contains two examples $a<b$. The next primitive weird number after $a$ is at most $b$, so the relative gap is at most $(b-a)/a\le x^{4/5}/(x-x^{4/5})$. This tends to zero, proving Melfi's second conjecture.
+
+\par\vfill
+\smallskip
+\noindent{\small\textit{Further reading.} In \emph{Infinitude and sharp concentration of primitive weird numbers}, see \S\S2--3 for the construction, \S\S4--8 for concentration and \S\S9--15 for the prime estimate. The argument builds on \href{https://doi.org/10.1016/j.jnt.2014.07.024}{Melfi}, \href{https://arxiv.org/abs/1803.00324}{Amato, Hasler, Melfi and Parton}, and \href{https://github.com/grp06/erdos-470/blob/186acdfd54c868f4c3cbc95bb17a0c064a7e538f/primitive/primitive.pdf}{George Pickett}.\par}
+\end{document}

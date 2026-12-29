@@ -1,8 +1,12 @@
 # Paper I · Index of the development
 
-The compared statements are in [the Challenge](Erdos470Paper1Challenge.lean).
-[Erdos470Paper1.lean](Erdos470Paper1.lean) collects the underlying results of the
-development. All names below are relative to `Erdos470`.
+Read the [paper](paper/Primitive-Weird-Numbers.pdf) or start with the [two-page overview](paper/Erdos-470-ii-Guide.pdf). The [Lean guide](LEAN-GUIDE.md) follows the proof of Erdős 470(ii) from the divisor sums to the prime estimates.
+
+The [Challenge](Erdos470Paper1Challenge.lean) and [Answer](Erdos470Paper1Answer.lean) use the namespace `Erdos470.PaperI` for the [twelve statements](README.md#formal-statements) of the paper. The [Answer](Erdos470Paper1Answer.lean#L42-L66) identifies the counts in these statements with the counts used in the proof.
+
+## Underlying results
+
+[Erdos470Paper1.lean](Erdos470Paper1.lean) collects the results used to prove the statements. Names below are relative to `Erdos470`. The internal namespace `Paper1` uses the digit 1.
 
 | Declaration | Scope |
 | --- | --- |
@@ -75,4 +79,4 @@ Nonnegativity gives the reverse liminf inequality. Paper I stops at the liminf.
 
 ## Verification
 
-See [VERIFICATION.md](VERIFICATION.md).
+See [VERIFICATION.md](VERIFICATION.md) for the dependency revisions, the recorded kernel results and instructions for exporting both modules.

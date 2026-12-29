@@ -1,18 +1,31 @@
 # Verifying the proof
 
+This record covers the Lean sources and dependency revisions at `df055aa04f5f`.
+The accompanying manuscript describes the mathematical scope of the checks
+in [§17, pp. 23–24](paper/Primitive-Weird-Numbers.pdf).
+
 Lean 4.37.0-rc1 compiled the twelve unconditional theorems in
 [Erdos470Paper1Answer.lean](Erdos470Paper1Answer.lean). Each axiom report lists
-only `propext`, `Classical.choice` and `Quot.sound`. The independent kernel
-con-ron accepted an export of the complete proof, including the community GRH
-proof, and confirmed that the Answer proves the twelve statements of the
-Challenge. A replay of the complete export in Lean’s own kernel and a
-Comparator verdict have not been obtained.
+only `propext`, `Classical.choice` and `Quot.sound`. The complete Answer export
+includes the community proof of Dirichlet nonvanishing.
+
+| Check | Result |
+| --- | --- |
+| Lean’s kernel | Accepted the complete Answer export |
+| con-ron | Accepted the complete Answer export and matched all twelve statements against the Challenge |
+| NanoDa (advisory) | Accepted the complete Answer export |
+
+Of the twelve results in the [Challenge](Erdos470Paper1Challenge.lean),
+`critical_upper` and `interval_bound` are independent of Dirichlet nonvanishing.
+The other ten use the proof supplied by the community GRH project.
 
 ## Build from source
 
 Use Elan to select the version in [lean-toolchain](lean-toolchain).
-Start in a fresh checkout and keep the dependency revisions in
-[lake-manifest.json](lake-manifest.json).
+Keep the dependency revisions in [lake-manifest.json](lake-manifest.json).
+For [Comparator](#compare-the-statements-and-proofs), use a separate fresh
+checkout. The following instructions are for the local build and export.
+Run them from the repository root.
 
 ```sh
 lake build Erdos470Paper1Challenge
@@ -32,43 +45,99 @@ The local build used cached dependencies. For faster builds, the pinned
 documents its prebuilt artifacts. Cache integrity checks establish which
 files were downloaded. Independent verification requires checking the proofs.
 
+## Compare the two exports with con-ron
+
+After building both modules, export the Challenge and Answer separately.
+Both exports must select the same declarations, in the same order. The
+[Palomar verifier](https://github.com/PalomarRegistry/PalomarSubmission/blob/e6254aed82dfc3bace3b4a7109c2c29a1cca56e8/scripts/verify_submission.py#L6289-L6300)
+uses the quotient constants, the configured theorems, the permitted axioms
+and the [primitives for this toolchain](https://github.com/PalomarRegistry/PalomarSubmission/blob/e6254aed82dfc3bace3b4a7109c2c29a1cca56e8/tests/fixtures/primitive-targets/v4.37.0-rc1.txt).
+There are no additional `definition_names` in [our configuration](comparator-paper1.json).
+
+Use Bash with Python 3 and put the `con-ron` executable from **Lean 4.37.0-rc2**
+on the path, keeping Lean and Lake at **4.37.0-rc1**. This follows the
+[verifier’s choice of kernel](https://github.com/PalomarRegistry/PalomarSubmission/blob/e6254aed82dfc3bace3b4a7109c2c29a1cca56e8/README.md#L355-L365).
+The rc1 executable used substantially more memory on a similar export.
+Leave room for both exports in the parent directory. Use fresh output paths.
+
+```bash
+(
+  set -euo pipefail
+  set -o noclobber
+  mapfile -t theorems < <(python3 -c '
+import json
+print(*json.load(open("comparator-paper1.json"))["theorem_names"], sep="\n")')
+  test "${#theorems[@]}" -eq 12
+  names=(Quot Quot.mk Quot.lift Quot.ind "${theorems[@]}"
+    propext Quot.sound Classical.choice Nat.add Nat.sub Nat.mul Nat.pow Nat.gcd
+    Nat.div Nat.mod Nat.beq Nat.ble Nat.land Nat.lor Nat.xor Nat.shiftLeft
+    Nat.shiftRight String.ofList Char.ofNat List eagerReduce Nat String String.mk Char
+    optParam autoParam semiOutParam outParam)
+  lake env leanexport Erdos470Paper1Challenge -- "${names[@]}" > ../challenge.ndjson
+  lake env leanexport Erdos470Paper1Answer -- "${names[@]}" > ../paper1.ndjson
+  wc -c ../paper1.ndjson
+  sha256sum ../paper1.ndjson
+  con-ron --verified --jobs=2 --compare ../challenge.ndjson ../paper1.ndjson
+)
+```
+
+The recorded Answer export contained 4,580,850,265 bytes. Its SHA-256 digest was
+`2f80ec15c6af2f5c8c4098be5b300ca004444bb89c8ddad5300418321e02f66b`.
+Con-ron accepted 233,421 declarations of the Answer and matched all twelve
+theorems of the Challenge. The comparison took six minutes on a machine with
+four cores and used 3.7 GiB of peak memory.
+
 ## Replay the complete proof
 
-[The replay script](scripts/replay-paper1.sh) exports the twelve theorems with
-everything they depend on and checks the export in Lean’s kernel.
+The following step is separate from the con-ron comparison. To replay the
+Answer export above in Lean’s own kernel, use
 
 ```sh
-bash scripts/replay-paper1.sh ../paper1.ndjson
-con-ron --verified --jobs=2 ../paper1.ndjson
+lake env leanchecker --from-export ../paper1.ndjson
 ```
 
-The export has 4,580,850,265 bytes. Its SHA-256 digest is
-`2f80ec15c6af2f5c8c4098be5b300ca004444bb89c8ddad5300418321e02f66b`.
-Con-ron accepted it in its compare mode, together with an export of the
-Challenge.
+Alternatively, [the replay script](scripts/replay-paper1.sh) creates an Answer
+export and starts the same Lean kernel check in one step. Choose a fresh
+filename because the script writes directly to it.
 
 ```sh
-con-ron --verified --jobs=2 --compare challenge.ndjson ../paper1.ndjson
+bash scripts/replay-paper1.sh ../paper1-replay.ndjson
 ```
 
-It accepted 233,421 declarations of the Answer and matched all twelve
-theorems of the Challenge. The peak memory was 3.7 GiB and the run took six
-minutes on a machine with four cores.
+The [original development](https://github.com/damred/erdos-470-ii/blob/d44132d85ca1766f16fc1c6f79f6800db889d630/VERIFICATION.md)
+uses the same dependency revisions. Lean’s kernel also checked the 2,343
+new or changed declarations individually with all definitions visible.
+If Lean encounters a memory mapping limit during export, check `vm.max_map_count`.
 
-The [first version of the proof](https://github.com/damred/erdos-470-ii/blob/d44132d85ca1766f16fc1c6f79f6800db889d630/VERIFICATION.md)
-uses the same dependency revisions. Lean’s kernel accepted its complete export,
-which contains the community GRH proof. The 2,343 theorems and definitions that
-are new or changed here were checked one at a time in Lean’s kernel with all
-definitions visible. The replay of the present export as a whole takes about an
-hour and remains to be done.
+## Check the Answer with NanoDa
 
-Use the con-ron from Lean 4.37.0-rc2, which is the version the Palomar verifier
-selects for this toolchain. The one bundled with Lean 4.37.0-rc1 used far more
-memory on a similar export. If Lean reports a memory mapping limit during the
-export, raise `vm.max_map_count`.
+NanoDa is the advisory third checker. With `nanoda_bin` from Lean 4.37.0-rc1
+on the path, the following example uses the [verifier’s NanoDa settings](https://github.com/PalomarRegistry/PalomarSubmission/blob/e6254aed82dfc3bace3b4a7109c2c29a1cca56e8/scripts/verify_submission.py#L6123-L6158).
+It reads the previously exported Answer and creates a temporary configuration.
 
-The upper bounds `critical_upper` and `interval_bound` do not depend on the GRH
-proof. The other statements do.
+```sh
+python3 - <<'PYTHON'
+import json
+import subprocess
+import tempfile
+from pathlib import Path
+
+answer = Path("../paper1.ndjson").resolve(strict=True)
+config = json.loads(Path("comparator-paper1.json").read_text())
+with tempfile.TemporaryDirectory() as folder:
+    settings = Path(folder) / "nanoda.json"
+    settings.write_text(json.dumps({
+        "use_stdin": False,
+        "export_file_path": str(answer),
+        "permitted_axioms": config["permitted_axioms"],
+        "unpermitted_axiom_hard_error": False,
+        "num_threads": 4,
+        "nat_extension": True,
+        "string_extension": True,
+    }))
+    subprocess.run(["nanoda_bin", str(settings)], check=True)
+PYTHON
+```
 
 ## Choice of dependency revisions
 
@@ -79,7 +148,13 @@ revision pinned here imports none of them.
 
 ## Compare the statements and proofs
 
-Use a separate fresh checkout on Linux with Bubblewrap enabled.
+The table above records local checks. The Lean replay reads the Answer export
+alone. In the [Palomar workflow](https://github.com/PalomarRegistry/PalomarSubmission/blob/e6254aed82dfc3bace3b4a7109c2c29a1cca56e8/README.md#L63-L82),
+Comparator judges the Challenge and Answer exports together, enforces the axiom
+policy and checks the Answer with Lean’s kernel. The workflow then runs con-ron
+and the advisory NanoDa check separately.
+
+To run Comparator locally, use a fresh checkout on Linux with Bubblewrap enabled.
 Run Comparator before any other Lake command in that checkout.
 
 ```sh
@@ -91,5 +166,4 @@ exit "$status"
 ```
 
 [comparator-paper1.json](comparator-paper1.json) lists the twelve declarations
-and the permitted axioms. The [Palomar verifier](https://github.com/PalomarRegistry/PalomarSubmission/tree/e6254aed82dfc3bace3b4a7109c2c29a1cca56e8)
-also runs con-ron separately.
+and the permitted axioms.

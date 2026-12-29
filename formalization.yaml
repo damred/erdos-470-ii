@@ -32,13 +32,12 @@ sources:
     authors: ["Damian Reda"]
     type: "paper"
     relationship: "formalizes"
-    location: "Theorems 1 to 4 and the corollary"
+    location: "paper/Primitive-Weird-Numbers.pdf, Theorems 1 to 4 and the corollary, pp. 1–3"
     author_endorsement: "participated"
     note: >-
-      Manuscript, not public at the time of this commit. The Lean proof and
-      the manuscript were developed together. The compared statements are its
-      theorems. The README lists the small differences in wording. Some proofs
-      in the manuscript take a different route from the Lean proof.
+      The manuscript accompanies the formalization. The README links each
+      statement to its Lean proof. Section 17 of the paper describes the scope
+      of the checks and the arguments that differ from the formalization.
   - title: "On the conditional infiniteness of primitive weird numbers"
     authors: ["Giuseppe Melfi"]
     type: "paper"
@@ -62,15 +61,23 @@ sources:
     relationship: "background"
     note: "Part (ii) asks whether there are infinitely many primitive weird numbers. Part (i), on odd weird numbers, is a separate question."
   - title: "Infinitely many primitive weird numbers"
-    authors: ["grp06"]
+    authors: ["George Pickett"]
     type: "other"
     id: "https://github.com/grp06/erdos-470/tree/186acdfd54c868f4c3cbc95bb17a0c064a7e538f"
-    location: "primitive/primitive.tex, especially §§7–8, and prime-ratios/ratios.tex"
+    location: "primitive/primitive.tex, especially §§7–8"
     relationship: "background"
     note: >-
-      Proposed proofs of a pair count of order 2^k/k and of the order of P(x).
-      The product grid and quadratic phases informed Erdos470Modes.lean. Our
-      proof of the prime estimate uses a different analytic argument.
+      Pickett (grp06) proposes a pair count of order 2^k/k for powers of two
+      as part of a general result on almost-perfect bases. His product grid
+      and quadratic phases informed Erdos470Modes.lean.
+  - title: "Prime ratios in weird numbers"
+    authors: ["George Pickett"]
+    type: "other"
+    id: "https://github.com/grp06/erdos-470/blob/186acdfd54c868f4c3cbc95bb17a0c064a7e538f/prime-ratios/ratios.tex"
+    relationship: "background"
+    note: >-
+      Companion manuscript giving the order of P(x). Sections 4 and 7 of our
+      paper discuss the progression of remainders and the counting argument.
   - title: "On primitive weird numbers of the form 2^k p q"
     authors: ["Douglas E. Iannucci"]
     type: "paper"
@@ -88,13 +95,12 @@ sources:
       cluster_lower. We do not use its argument or its code.
 
 related_formalizations:
-  - id: "https://github.com/damred/erdos-470-ii/tree/d69180aa35b0d1239edfb3138db4a35240f3e6f0"
+  - id: "https://github.com/damred/erdos-470-ii/tree/1412fa1acc0e29f56ecf7f69246d05976f561bd3"
     relationship: "builds-on"
     note: >-
-      Our first version, public since 21 December 2026. It proves existence for
-      every large exponent, Erdős 470(ii) and Melfi’s first conjecture. The
-      counting and concentration results are new in this version, and eight of
-      the original proof files were extended for them.
+      The original Lean 4.35.0 proof of 21 December 2026 establishes existence
+      for every sufficiently large exponent, Erdős 470(ii) and Melfi’s first
+      conjecture. The extended development adds counting and concentration.
   - id: "https://github.com/Hiphex/erdos-470-ii/tree/82722df078a8a227656e284a020020550d4c6db6"
     relationship: "independent"
     note: "An elementary Lean proof of Erdős 470(ii) with lower bounds for the counts and a cluster theorem. We found no counterpart there of the upper bounds proved here."
@@ -139,8 +145,8 @@ automation:
       tool_setup: >-
         AI agents developed the argument, including the pair count, the upper
         bounds, the threshold and the concentration profile. They wrote,
-        debugged and checked the Lean development and prepared the notes on
-        the individual proofs.
+        debugged and checked the Lean development. They wrote the manuscript,
+        the overview, the Lean guide and the notes on the individual proofs.
       prompting_notes: >-
         The maintainer directed the work, chose the questions and challenged
         intermediate claims.
@@ -151,7 +157,8 @@ automation:
         Claude wrote the Challenge and the Answer, which restate results of the
         development and derive them from it. It selected dependency revisions
         that replay within memory, ran the kernel checks described in
-        VERIFICATION.md and prepared the README, this file and the verification record.
+        VERIFICATION.md and drafted the README, metadata and verification record.
+        Codex subsequently integrated the manuscript and updated the documentation.
       prompting_notes: >-
         The maintainer asked for the development to be prepared for Palomar.
   notes: >-
@@ -177,10 +184,9 @@ review:
     manuscript. Claude compared each statement in the Challenge with the
     theorems of the manuscript. No independent human review is claimed.
     The twelve intentional Challenge holes are excluded from the counts.
-    The independent kernel con-ron accepted the complete proof, including
-    the community GRH proof, and matched the twelve statements. A replay of
-    the complete export in Lean’s kernel and a Comparator verdict are pending.
-    See VERIFICATION.md.
+    Lean’s kernel, con-ron and NanoDa accepted the complete Answer export,
+    including the community GRH proof. Con-ron also matched all twelve
+    statements against the Challenge. See VERIFICATION.md for the local checks.
 
 alignment:
   namespace: "Erdos470.PaperI"

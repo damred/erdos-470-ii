@@ -58,7 +58,7 @@ The lower bounds come from a construction. For the exponent $k$, two short inter
 
 The upper bounds apply to the whole family. Write $E=\sigma(2^kpq)-2^{k+1}pq$. If some proper divisors summed to $E$, the others would sum to the number itself. For $0\le i\le\lfloor E/q\rfloor$, binary expansion shows that the remainder of $E-iq$ modulo $p$ must therefore exceed $2^{k+1}-1$. Counting the remaining pairs with a sieve gives the [global upper bound](UPPER_BOUND.md) and the [extra logarithm at $7/9$](CONCENTRATION.md). Counting integer points gives the [bound for shorter intervals](PROFILE.md). These upper bounds use no information about zeros of $L$-functions.
 
-The [prime estimates](Erdos470GRH.lean) use nonvanishing of Dirichlet $L$-functions for $\operatorname{Re}s>1/2$, excluding $s=1$ for the principal character. The [community GRH project](https://github.com/leanprover-community/riemann-hypothesis/blob/fc3e15e862ebc60efb51bf7827ec665ae5605edf/src/Main.lean) supplies the proof.
+The [prime estimates](Erdos470GRH.lean) use the fact that Dirichlet $L$-functions do not vanish when the real part of $s$ exceeds $1/2$. For the principal character, we exclude the pole at $s=1$. The [community GRH project](https://github.com/leanprover-community/riemann-hypothesis/blob/fc3e15e862ebc60efb51bf7827ec665ae5605edf/src/Main.lean) supplies the proof.
 
 ## Relation to earlier work
 

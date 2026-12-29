@@ -186,9 +186,11 @@ review:
     manuscript. Claude compared each statement in the Challenge with the
     theorems of the manuscript. No independent human review is claimed.
     The twelve intentional Challenge holes are excluded from the counts.
-    Lean’s kernel, con-ron and NanoDa accepted the complete Answer export,
-    including the community GRH proof. Con-ron also matched all twelve
-    statements against the Challenge. See VERIFICATION.md for the local checks.
+    Comparator ran locally on the exports without its sandbox. It matched
+    all twelve statements, checked the permitted axioms and replayed the
+    complete proof in Lean’s kernel, including the community GRH proof.
+    Con-ron independently matched all twelve statements and accepted the
+    proof. NanoDa also accepted it. See VERIFICATION.md for the local checks.
 
 alignment:
   namespace: "Erdos470.PaperI"

@@ -9,11 +9,17 @@ Lean 4.37.0-rc1 compiled the twelve unconditional theorems in
 only `propext`, `Classical.choice` and `Quot.sound`. The complete Answer export
 includes the community proof of Dirichlet nonvanishing.
 
-| Check | Result |
-| --- | --- |
-| Lean’s kernel | Accepted the complete Answer export |
-| con-ron | Accepted the complete Answer export and matched all twelve statements against the Challenge |
-| NanoDa (advisory) | Accepted the complete Answer export |
+The following checks ran locally on a four-core machine. Comparator read
+the two exports without its sandbox. It matched all twelve statements,
+checked the permitted axioms and replayed the complete Answer in Lean’s
+kernel. The Comparator figures include that replay. Palomar’s sandboxed
+workflow is a separate check.
+
+| Checker | Result | Peak memory | Time |
+| --- | --- | --- | --- |
+| Comparator (4.37.0-rc1) | Accepted all twelve statements and the complete proof | 10.9 GiB | 52 min |
+| con-ron (4.37.0-rc2, two jobs) | Accepted 233,421 declarations and matched all twelve statements | 3.7 GiB | 6 min |
+| NanoDa (4.37.0-rc1, four threads, advisory) | Accepted the complete Answer export | 6.3 GiB | 11 min |
 
 Of the twelve results in the [Challenge](Erdos470Paper1Challenge.lean),
 `critical_upper` and `interval_bound` are independent of Dirichlet nonvanishing.
@@ -23,7 +29,7 @@ The other ten use the proof supplied by the community GRH project.
 
 Use Elan to select the version in [lean-toolchain](lean-toolchain).
 Keep the dependency revisions in [lake-manifest.json](lake-manifest.json).
-For [Comparator](#compare-the-statements-and-proofs), use a separate fresh
+For [sandboxed Comparator](#compare-the-statements-and-proofs), use a separate fresh
 checkout. The following instructions are for the local build and export.
 Run them from the repository root.
 
@@ -83,9 +89,6 @@ print(*json.load(open("comparator-paper1.json"))["theorem_names"], sep="\n")')
 
 The recorded Answer export contained 4,580,850,265 bytes. Its SHA-256 digest was
 `2f80ec15c6af2f5c8c4098be5b300ca004444bb89c8ddad5300418321e02f66b`.
-Con-ron accepted 233,421 declarations of the Answer and matched all twelve
-theorems of the Challenge. The comparison took six minutes on a machine with
-four cores and used 3.7 GiB of peak memory.
 
 ## Replay the complete proof
 
@@ -148,13 +151,16 @@ revision pinned here imports none of them.
 
 ## Compare the statements and proofs
 
-The table above records local checks. The Lean replay reads the Answer export
-alone. In the [Palomar workflow](https://github.com/PalomarRegistry/PalomarSubmission/blob/e6254aed82dfc3bace3b4a7109c2c29a1cca56e8/README.md#L63-L82),
+For Paper I, the repository-relative Comparator configuration path is
+[`comparator-paper1.json`](comparator-paper1.json). It selects all twelve
+declarations and lists the permitted axioms.
+
+In the [Palomar workflow](https://github.com/PalomarRegistry/PalomarSubmission/blob/e6254aed82dfc3bace3b4a7109c2c29a1cca56e8/README.md#L63-L82),
 Comparator judges the Challenge and Answer exports together, enforces the axiom
 policy and checks the Answer with Lean’s kernel. The workflow then runs con-ron
 and the advisory NanoDa check separately.
 
-To run Comparator locally, use a fresh checkout on Linux with Bubblewrap enabled.
+To run Comparator locally with its sandbox, use a fresh checkout on Linux with Bubblewrap enabled.
 Run Comparator before any other Lake command in that checkout.
 
 ```sh
@@ -164,6 +170,3 @@ status=$?
 git diff --exit-code HEAD -- lake-manifest.json || exit 1
 exit "$status"
 ```
-
-[comparator-paper1.json](comparator-paper1.json) lists the twelve declarations
-and the permitted axioms.

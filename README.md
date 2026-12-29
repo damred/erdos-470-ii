@@ -79,7 +79,9 @@ lake build Erdos470Paper1Challenge
 lake build Erdos470Paper1Answer
 ```
 
-The Challenge contains twelve intentional placeholders. Each theorem of the Answer uses only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. Lean’s kernel, con-ron and NanoDa accepted the complete Answer export, including the proof of Dirichlet nonvanishing. Con-ron also matched all twelve statements against the Challenge. See the [verification record](VERIFICATION.md) and [formalization metadata](formalization.yaml).
+The Challenge contains twelve intentional placeholders. Each theorem of the Answer uses only the standard axioms `propext`, `Classical.choice` and `Quot.sound`.
+
+In a local run on the exports without its sandbox, Comparator matched all twelve statements, checked the axioms and replayed the complete proof in Lean’s kernel, including the proof of Dirichlet nonvanishing. Con-ron independently matched the statements and accepted the proof. NanoDa also accepted the proof. See the [verification record](VERIFICATION.md) and [formalization metadata](formalization.yaml).
 
 To rebuild the PDFs, run pdfLaTeX in `paper/` on the [paper source](paper/Primitive-Weird-Numbers.tex) and [overview source](paper/Erdos-470-ii-Guide.tex) until references settle.
 

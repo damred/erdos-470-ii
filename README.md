@@ -1,6 +1,6 @@
 # Infinitude and sharp concentration of primitive weird numbers
 
-**Damian Reda** · [Paper (PDF)](paper/Primitive-Weird-Numbers.pdf) · [Two-page overview](paper/Erdos-470-ii-Guide.pdf) · [Guide to the Lean proof](LEAN-GUIDE.md) · [Verification record](VERIFICATION.md)
+**Damian Reda** · [Paper (PDF)](paper/Primitive-Weird-Numbers.pdf) · [Two-page overview](paper/Erdos-470-ii-Guide.pdf) · [Guide to the Lean proof](LEAN-GUIDE.md) · [Verification record](VERIFICATION.md) · [Citation](#citation)
 
 A positive integer is weird if its proper divisors sum to more than the integer but no subset of them sums to it. It is primitive weird if in addition none of its proper divisors is weird. The first example is $70=2\cdot5\cdot7$.
 
@@ -83,6 +83,14 @@ The Challenge contains twelve intentional placeholders. Each theorem of the Answ
 
 To rebuild the PDFs, run pdfLaTeX in `paper/` on the [paper source](paper/Primitive-Weird-Numbers.tex) and [overview source](paper/Erdos-470-ii-Guide.tex) until references settle.
 
+## Citation
+
+Damian Reda, *[Infinitude and sharp concentration of primitive weird numbers](paper/Primitive-Weird-Numbers.pdf)*, preprint dated 29 December 2026.
+
+[CITATION.cff](CITATION.cff) gives the preferred citation for the paper. [BibTeX](REFERENCES.bib) includes separate entries for the paper (`redaPreprint`), the Lean proofs of all twelve statements (`redaPaperI`) and the original proof of infinitude (`redaOriginal`).
+
 ## Authorship and license
 
-**Damian Reda** ([@damred](https://github.com/damred)) directed the work. The proofs and exposition were **AI-generated under human direction**. The paper and the proofs have not undergone independent human review. See [CREDITS.md](CREDITS.md) for the roles of the maintainer, ChatGPT, Codex and Claude, [CITATION.cff](CITATION.cff) for citation metadata and [REFERENCES.bib](REFERENCES.bib) for the bibliography. The project is distributed under [Apache-2.0](LICENSE). See [NOTICE.txt](NOTICE.txt) and the [bridge notice](ErdosGRH/NOTICE).
+**Damian Reda** ([@damred](https://github.com/damred)) directed the work. The proofs and exposition were **AI-generated under human direction**. The paper and the proofs have not undergone independent human review. [CREDITS.md](CREDITS.md) describes the contributions of the author, ChatGPT, Codex and Claude.
+
+The project is distributed under [Apache-2.0](LICENSE). See [NOTICE.txt](NOTICE.txt) and the [bridge notice](ErdosGRH/NOTICE).

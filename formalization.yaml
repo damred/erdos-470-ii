@@ -31,6 +31,7 @@ sources:
   - title: "Infinitude and sharp concentration of primitive weird numbers"
     authors: ["Damian Reda"]
     type: "paper"
+    id: "https://github.com/damred/erdos-470-ii/blob/c4e0d89796b4bb744edb4cdc7702a9008f95a236/paper/Primitive-Weird-Numbers.pdf"
     relationship: "formalizes"
     location: "paper/Primitive-Weird-Numbers.pdf, Theorems 1 to 4 and the corollary, pp. 1–3"
     author_endorsement: "participated"

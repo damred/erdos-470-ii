@@ -1,18 +1,28 @@
 cff-version: 1.2.0
-message: "If you use this result or its formalization, please cite it as below."
+message: "Please cite the preprint for the mathematical results. REFERENCES.bib also contains citations for the Lean proofs."
 title: "Infinitude and sharp concentration of primitive weird numbers"
 type: software
 authors:
   - family-names: Reda
     given-names: Damian
 repository-code: "https://github.com/damred/erdos-470-ii"
+commit: "df055aa04f5f8f1bac3272aefa2cb1d4b4135b79"
 url: "https://github.com/damred/erdos-470-ii"
 license: Apache-2.0
 keywords:
   - number theory
   - primitive weird numbers
   - Erdős problem 470
-  - Melfi's conjecture
+  - Melfi's conjectures
   - Lean
   - formal verification
   - AI-generated proofs
+preferred-citation:
+  type: unpublished
+  authors:
+    - family-names: Reda
+      given-names: Damian
+  title: "Infinitude and sharp concentration of primitive weird numbers"
+  year: 2026
+  notes: "Preprint dated 29 December 2026"
+  url: "https://github.com/damred/erdos-470-ii/blob/c4e0d89796b4bb744edb4cdc7702a9008f95a236/paper/Primitive-Weird-Numbers.pdf"

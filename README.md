@@ -50,7 +50,7 @@ All logarithms are natural. The names below are in the namespace `Erdos470.Paper
 - **The threshold.** The paper states `concentration_iff` as $\limsup\Delta_\theta(x)/P(x)>0$, where $\Delta_\theta(x)=P(x)-P(x-x^\theta)$. The ratio lies between 0 and 1 for large $x$, so this is the same condition.
 - **The profile.** The paper defines $F_\theta(X)$ as the maximum of $\Delta_\theta(x)$ over $X/16\le x\le X$. For $a=\min(\theta-4/9,1/3)$ and each $\varepsilon>0$, `concentration_profile` says that some $x$ in the range reaches $X^{a-\varepsilon}$ and none exceeds $X^{a+\varepsilon}$ once $X$ is sufficiently large.
 - **Consecutive gaps.** The paper writes $\liminf (w_{i+1}-w_i)/w_i=0$. As the gaps are positive, it suffices to find arbitrarily late relative gaps below each $\varepsilon>0$. This is the statement of `melfi_2`.
-- **Outside the formal statements.** Equation (9.1) gives a stronger rate for the prime estimate. Section 17 explains which arguments differ from the formalization. The paper leaves the exact logarithmic order at $7/9$ and the profile below $5/9$ undetermined.
+- **Outside the formal statements.** Equation (9.1) gives a stronger rate for the prime estimate. The [Formal verification section](paper/Primitive-Weird-Numbers.pdf) explains which arguments differ from the formalization. The paper leaves the exact logarithmic order at $7/9$ and the profile below $5/9$ undetermined.
 
 ## Outline of the argument
 

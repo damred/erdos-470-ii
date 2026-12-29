@@ -36,8 +36,9 @@ sources:
     author_endorsement: "participated"
     note: >-
       The manuscript accompanies the formalization. The README links each
-      statement to its Lean proof. Section 17 of the paper describes the scope
-      of the checks and the arguments that differ from the formalization.
+      statement to its Lean proof. The paper’s “Formal verification” section
+      describes the scope of the checks and the arguments that differ from
+      the formalization.
   - title: "On the conditional infiniteness of primitive weird numbers"
     authors: ["Giuseppe Melfi"]
     type: "paper"

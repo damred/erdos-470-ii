@@ -2,7 +2,7 @@
 
 This record covers the Lean sources and dependency revisions at `df055aa04f5f`.
 The accompanying manuscript describes the mathematical scope of the checks
-in [§17, pp. 23–24](paper/Primitive-Weird-Numbers.pdf).
+in [Formal verification, pp. 23–24](paper/Primitive-Weird-Numbers.pdf).
 
 Lean 4.37.0-rc1 compiled the twelve unconditional theorems in
 [Erdos470Paper1Answer.lean](Erdos470Paper1Answer.lean). Each axiom report lists
